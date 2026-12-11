@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STACKED · Stacks every rune that makes it</title>
+<meta name="description" content="$STACKED is paired with WBTC on pump.fun. Every creator fee buys an equal slab of each Etchy Rune still standing 24 hours after it migrates. Nothing is sold. The whole stack is live.">
+<meta property="og:title" content="STACKED · Stacks every rune that makes it">
+<meta property="og:description" content="Creator fees in WBTC stack every Etchy Rune that makes it. One equal slab each. Never sold. Live.">
+<meta name="theme-color" content="#070504">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#070504;--ink:#f6efe6;--mute:#a99b8b;--soft:#d9cdbf;--line:rgba(255,166,77,.15);--or:#f7931a;--or2:#ffb547;--card:rgba(255,150,50,.045);--red:#ff7a59}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(20px,4vw)}
+h2{margin:0 0 10px;font-size:clamp(30px,3.4vw,46px);line-height:1.05;letter-spacing:-.03em;font-weight:800}
+.sub{margin:0;max-width:40em;color:var(--soft);font-size:17px}
+.sec{padding-block:clamp(56px,7vw,96px);border-top:1px solid rgba(255,166,77,.08)}
+.buy{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:999px;font-weight:700;font-size:15px;color:#1a0b00;background:linear-gradient(180deg,#ffbb5c,#f7931a);box-shadow:0 0 0 1px rgba(255,200,120,.5) inset,0 8px 28px -8px rgba(247,147,26,.7)}
+.ghost{display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:999px;border:1px solid rgba(255,170,90,.35);font-weight:600;font-size:15px}
+:focus-visible{outline:2px solid var(--or2);outline-offset:3px;border-radius:8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:relative;z-index:3}
+nav{display:flex;align-items:center;gap:20px;height:76px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.02em}
+.links{display:flex;gap:4px;margin:0 auto;padding:5px;border:1px solid var(--line);border-radius:999px;background:rgba(255,150,50,.03)}
+.links a{padding:7px 16px;border-radius:999px;font-size:14px;color:var(--mute)}
+.links a:first-child{background:rgba(247,147,26,.14);color:var(--ink)}
+.links a:hover{color:var(--ink)}
+.right{display:flex;gap:10px;align-items:center}
+.ico{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line)}
+@media(max-width:860px){.links{display:none}.right{margin-left:auto}}
+@media(max-width:420px){.right .buy{padding:0 14px;font-size:14px}}
+</style>
+<header class="wrap">
+ <nav>
+  <a class="logo" href="#top" aria-label="STACKED home">
+   <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc06a"/><stop offset="1" stop-color="#e8760e"/></linearGradient></defs><path d="M4 22h16l6-4H10z" fill="#7a3604"/><path d="M4 22h16v4H4z" fill="url(#lg)"/><path d="M20 22l6-4v4l-6 4z" fill="#9a4706"/><path d="M6 15h16l4-3H10z" fill="#8a3e05"/><path d="M6 15h16v4H6z" fill="url(#lg)" opacity=".85"/><path d="M22 15l4-3v4l-4 3z" fill="#9a4706"/><path d="M5 8h16l5-4H10z" fill="#ffd08a"/><path d="M5 8h16v4H5z" fill="url(#lg)"/><path d="M21 8l5-4v4l-5 4z" fill="#a84d07"/></svg>
+   STACKED
+  </a>
+  <div class="links"><a href="#top">Vault</a><a href="#deck">On deck</a><a href="#rule">Rule</a><a href="#ledger">Ledger</a><a href="#why">Why 24 h</a></div>
+  <div class="right">
+   <a class="ico" data-x href="https://x.com" target="_blank" rel="noopener" aria-label="STACKED on X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.2 2h3.4l-7.4 8.5L23 22h-6.8l-5.3-7-6.1 7H1.4l7.9-9.1L1 2h7l4.8 6.4zm-1.2 18h1.9L7.1 4H5.1z"/></svg></a>
+   <a class="buy" data-buy href="https://pump.fun" target="_blank" rel="noopener">Buy $STACKED</a>
+  </div>
+ </nav>
+</header>
+
+<style>
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(16px,3vw,40px) 28px}
+.live{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 10px;border:1px solid var(--line);border-radius:999px;font-size:13.5px;color:var(--mute);background:var(--card)}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--or);box-shadow:0 0 0 4px rgba(247,147,26,.18)}
+h1{margin:22px 0 18px;font-size:clamp(40px,4.3vw,62px);line-height:1.02;letter-spacing:-.035em;font-weight:800;text-wrap:balance}
+.lede{max-width:34em;margin:0;font-size:clamp(16px,1.35vw,18px);color:var(--soft)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 26px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.chips li{padding:6px 12px;border-radius:10px;font-size:13.5px;color:#e9dccd;background:var(--card);border:1px solid var(--line)}
+.chips li b{color:var(--or2);font-weight:600}
+.vault{position:relative;aspect-ratio:1/1.02;max-height:640px;width:100%;border-radius:32px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(70% 55% at 50% 78%,rgba(247,147,26,.28),transparent 70%),radial-gradient(120% 90% at 50% 0%,#140a04,#070504 70%)}
+.vault canvas,.vault svg{position:absolute;inset:0;width:100%;height:100%}
+.tag{position:absolute;left:20px;top:18px;display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mute);z-index:2}
+.tag b{color:var(--ink);font-weight:600}
+@keyframes drop{from{transform:translateY(-34px);opacity:0}to{transform:none;opacity:1}}
+.new{animation:drop .9s cubic-bezier(.2,.9,.25,1.15) .3s both}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.vault{aspect-ratio:1/1.05}}
+</style>
+<main id="top">
+<section class="wrap hero">
+ <div>
+  <span class="live"><i></i>Live on Solana · buys Etchy Runes in WBTC</span>
+  <h1>Stacks every rune that makes it.</h1>
+  <p class="lede">Every fee $STACKED earns is paid in WBTC and spent on the Etchy Runes still standing a day after they migrate. One equal slab per rune. Nothing is ever sold. The whole stack sits in this vault, live.</p>
+  <div class="ctas"><a class="buy" data-buy href="https://pump.fun" target="_blank" rel="noopener">Buy $STACKED</a><a class="ghost" href="#rule">See the rule</a></div>
+  <ul class="chips">
+   <li>Etchy Rune</li><li>Migrated</li><li><b>24 h later</b> still ≥ $25k</li><li>Organic score ≥ 40</li><li>One per ticker</li>
+  </ul>
+ </div>
+ <div class="vault" aria-label="The stack: one engraved slab per rune bought, newest on top, with the runes on deck above it">
+  <canvas id="dots" aria-hidden="true"></canvas>
+  <div class="tag"><b id="count">0 runes</b><span>in the vault</span></div>
+  <svg id="stack" viewBox="0 0 560 580" preserveAspectRatio="xMidYMax meet" role="img" aria-label="The stack"></svg>
+ </div>
+</section>
+
+<style>
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding-bottom:clamp(40px,5vw,64px)}
+.stat{padding:18px 20px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,150,50,.06),rgba(255,150,50,.015))}
+.stat .k{font-size:13.5px;color:var(--mute)}
+.stat .v{display:block;margin:4px 0 2px;font-size:clamp(24px,2.4vw,32px);font-weight:700;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat .v.up{color:var(--or2)}
+.stat .s{font-size:13.5px;color:#cdbfae}
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="wrap stats" aria-label="Vault numbers">
+ <div class="stat"><span class="k">Runes in the stack</span><span class="v mono" id="s-n">0</span><span class="s" id="s-n2">one slab each, never sold</span></div>
+ <div class="stat"><span class="k">Vault, in BTC</span><span class="v mono up" id="s-val">₿0</span><span class="s" id="s-val2">runes plus WBTC waiting</span></div>
+ <div class="stat"><span class="k">Fees claimed</span><span class="v mono" id="s-fee">₿0</span><span class="s" id="s-fee2">in WBTC, from $STACKED trades</span></div>
+ <div class="stat"><span class="k">Next check</span><span class="v" id="s-next">–</span><span class="s" id="s-next2">made-it clock</span></div>
+</section>
+
+<style>
+.head{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;justify-content:space-between;margin-bottom:28px}
+.rows{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1.6fr) minmax(0,.9fr);gap:18px;align-items:center;padding:14px 18px;border-radius:18px;border:1px solid var(--line);background:var(--card)}
+.who{display:flex;align-items:center;gap:12px}
+.who img,.who .ph{width:38px;height:38px;border-radius:10px;object-fit:cover;background:#2a1406;flex:none}
+.who b{display:block;font-size:16px;letter-spacing:.01em}
+.who small{display:block;color:var(--mute);font-size:13px}
+.clock b{display:block;font-size:15px}
+.clock small{color:var(--mute);font-size:13px}
+.bar{position:relative;height:10px;border-radius:99px;background:rgba(255,166,77,.1)}
+.bar i{position:absolute;inset:0 auto 0 0;border-radius:99px;background:linear-gradient(90deg,#9a4706,#f7931a)}
+.bar .ln{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--ink);opacity:.7}
+.barl{display:flex;justify-content:space-between;margin-top:6px;font-size:13px;color:var(--mute)}
+.barl b{color:var(--ink);font-weight:600}
+.st{justify-self:end;padding:6px 12px;border-radius:999px;font-size:13.5px;font-weight:600;white-space:nowrap}
+.st.waiting{color:var(--soft);border:1px dashed rgba(255,166,77,.45)}
+.st.line{color:#1a0b00;background:var(--or2)}
+.st.out{color:var(--mute);border:1px solid rgba(255,255,255,.12)}
+.reason{grid-column:1/-1;margin-top:-6px;font-size:13px;color:var(--mute)}
+.empty{padding:28px;border-radius:18px;border:1px dashed rgba(255,166,77,.3);color:var(--soft);text-align:center}
+@media(max-width:760px){.row{grid-template-columns:minmax(0,1fr) auto}.row .clock{grid-column:1/-1;order:3}.row .meter{grid-column:1/-1;order:4}.st{order:2}}
+</style>
+<section class="wrap sec" id="deck">
+ <div class="head">
+  <div><h2>On deck</h2><p class="sub">Every Etchy Rune that migrated in the last three days. At its 24 hour mark it gets one verdict: made it, or out. The line is $25k.</p></div>
+  <span class="live"><i></i><span id="upd">reading the engine</span></span>
+ </div>
+ <div class="rows" id="queue"><div class="empty">Reading Etchy's Runes…</div></div>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:8px}
+.step{position:relative;padding:22px 20px 20px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,150,50,.07),rgba(255,150,50,.01))}
+.step svg{display:block;margin-bottom:16px}
+.step h3{margin:0 0 6px;font-size:19px;letter-spacing:-.01em}
+.step p{margin:0;color:var(--soft);font-size:15.5px}
+.fine{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.fine div{padding:18px 20px;border-radius:18px;background:rgba(255,150,50,.03);border:1px solid rgba(255,166,77,.1)}
+.fine b{display:block;margin-bottom:4px}
+.fine p{margin:0;color:var(--soft);font-size:15px}
+@media(max-width:960px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.fine{grid-template-columns:1fr}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="wrap sec" id="rule">
+ <div class="head"><div><h2>The rule</h2><p class="sub">Four steps, run by the engine every five minutes. Nothing is picked by hand.</p></div></div>
+ <div class="steps">
+  <div class="step"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect x="6" y="24" width="32" height="12" rx="2" fill="#f7931a"/><path d="M6 24l6-6h32l-6 6z" fill="#ffc06a"/><path d="M22 4v12m-5-5 5 5 5-5" stroke="#ffb547" stroke-width="2.5" fill="none"/></svg><h3>A Rune migrates</h3><p>Etchy launches real Bitcoin Runes that trade on Solana. When one fills its curve and migrates, the clock starts.</p></div>
+  <div class="step"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="24" r="16" fill="none" stroke="#f7931a" stroke-width="3"/><path d="M22 14v10l7 4" stroke="#ffb547" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M17 4h10" stroke="#f7931a" stroke-width="3"/></svg><h3>24 hours pass</h3><p>Most fresh Runes die in their first day. The copies die fastest. The vault waits it out.</p></div>
+  <div class="step"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><path d="M4 30h36" stroke="#ffb547" stroke-width="2" stroke-dasharray="4 3"/><rect x="8" y="16" width="8" height="24" rx="2" fill="#f7931a"/><rect x="20" y="26" width="8" height="14" rx="2" fill="#7a3604"/><rect x="32" y="8" width="8" height="32" rx="2" fill="#f7931a"/></svg><h3>Did it make it?</h3><p>Still at least $25k market cap, organic score 40 or more, and the biggest Rune with its ticker. Copies lose.</p></div>
+  <div class="step"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect x="8" y="30" width="28" height="8" rx="2" fill="#c95d08"/><rect x="10" y="21" width="28" height="8" rx="2" fill="#f7931a"/><rect x="7" y="12" width="28" height="8" rx="2" fill="#ffb547"/><path d="M21 2v7" stroke="#ffd08a" stroke-width="2.5"/></svg><h3>One slab, for good</h3><p>The engine buys it with WBTC in its own market. Same slab size as every Rune that day. It never sells.</p></div>
+ </div>
+ <div class="fine">
+  <div><b>Fees arrive in WBTC</b><p>$STACKED trades against WBTC on pump.fun, so every creator fee is Bitcoin from the start. The engine claims it and spends it.</p></div>
+  <div><b>The slab</b><p>Each day the WBTC waiting is split into six slabs, capped at <span id="cap">₿0.0015</span>. Every Rune stacked that day gets the same one. What is left waits in the vault.</p></div>
+  <div><b>Guard rails</b><p>No slab over 2% of a Rune's pool or with more than 3% price impact. If a Rune falls under the line before its slab is ready, it is out.</p></div>
+ </div>
+</section>
+
+<style>
+.tbl{overflow-x:auto;border-radius:20px;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:14px 16px;text-align:left;border-bottom:1px solid rgba(255,166,77,.08);white-space:nowrap}
+th{font-weight:500;color:var(--mute);font-size:13.5px;background:rgba(255,150,50,.04)}
+td.n{font-family:"JetBrains Mono",monospace;font-size:14px}
+td .up{color:var(--or2)}td .dn{color:var(--red)}
+td a{color:var(--or2)}
+tr:last-child td{border-bottom:0}
+</style>
+<section class="wrap sec" id="ledger">
+ <div class="head"><div><h2>The ledger</h2><p class="sub">Every slab the engine has bought, with its transaction. Values are live, in BTC.</p></div><a class="ghost" data-wallet href="https://solscan.io" target="_blank" rel="noopener">Vault wallet on Solscan</a></div>
+ <div id="ledger-body"><div class="empty">No slabs yet. The first one lands when a Rune in line meets a slab of fees.</div></div>
+</section>
+
+<style>
+.whygrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.cmp{display:grid;gap:16px;margin-top:26px}
+.cmp .lbl{display:flex;justify-content:space-between;gap:12px;font-size:15px;margin-bottom:8px}
+.cmp .lbl b{font-family:"JetBrains Mono",monospace}
+.track{position:relative;height:34px;border-radius:10px;background:rgba(255,166,77,.06);overflow:hidden}
+.track .zero{position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(246,239,230,.35)}
+.track i{position:absolute;top:6px;bottom:6px;border-radius:6px}
+.picks{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.picks span{padding:7px 12px;border-radius:10px;font-size:14px;background:var(--card);border:1px solid var(--line)}
+.picks em{font-style:normal;font-family:"JetBrains Mono",monospace;font-size:13px;margin-left:6px}
+.note{margin:18px 0 0;font-size:13.5px;color:#8f8273}
+@media(max-width:900px){.whygrid{grid-template-columns:1fr}}
+</style>
+<section class="wrap sec" id="why">
+ <div class="whygrid">
+  <div>
+   <h2>Why wait 24 hours</h2>
+   <p class="sub">We ran both rules on every Etchy Rune since the first one migrated on Oct 13, using Etchy's own market-cap history, priced in BTC. Buying every migration fills the vault with Runes that are gone by morning. Waiting a day keeps the ones that made it.</p>
+   <p class="note">Backtest from Etchy's candles, Oct 13 to Dec 11, 2026, equal buys, before fees and slippage. Organic scores are from Dec 11. Past runs say nothing certain about the next ones.</p>
+  </div>
+  <div>
+   <div class="cmp" id="cmp"></div>
+   <div class="picks" id="picks" aria-label="Runes the made-it rule would have stacked"></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<style>
+footer{padding-block:48px 56px;border-top:1px solid rgba(255,166,77,.08)}
+.foot{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:start}
+.ca{display:flex;align-items:center;gap:10px;margin-top:14px;padding:10px 10px 10px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);max-width:560px}
+.ca code{flex:1;overflow-wrap:anywhere;font:500 14px "JetBrains Mono",monospace;color:var(--soft)}
+.ca[hidden]{display:none}
+.ca button{flex:none;height:44px;padding:0 16px;border-radius:10px;border:0;font:600 14px "Inter Tight",sans-serif;color:#1a0b00;background:var(--or2);cursor:pointer}
+.flinks{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.flinks a{padding:10px 14px;border-radius:12px;border:1px solid var(--line);font-size:14.5px}
+.fine2{margin-top:28px;font-size:13.5px;color:#8f8273;max-width:60em}
+@media(max-width:800px){.foot{grid-template-columns:1fr}.flinks{justify-content:flex-start}}
+</style>
+<footer class="wrap">
+ <div class="foot">
+  <div>
+   <a class="logo" href="#top">STACKED</a>
+   <div class="ca" id="ca-box" hidden><code id="ca"></code><button type="button" id="copy">Copy CA</button></div>
+  </div>
+  <div class="flinks">
+   <a data-buy href="https://pump.fun" target="_blank" rel="noopener">pump.fun</a>
+   <a data-x href="https://x.com" target="_blank" rel="noopener">X</a>
+   <a data-wallet href="https://solscan.io" target="_blank" rel="noopener">Vault wallet</a>
+   <a href="https://github.com/buzzlightyear163/stacked" target="_blank" rel="noopener">Engine code</a>
+   <a href="https://etchy.fun/runes" target="_blank" rel="noopener">Etchy Runes</a>
+  </div>
+ </div>
+ <p class="fine2">STACKED reads Etchy's public API and Jupiter, and buys through Jupiter. It is not made by or tied to Etchy. A memecoin with a working engine is still a memecoin: Runes in the stack can go to zero.</p>
+</footer>
+
+<script>
+{
+const CONFIG = {
+  repo: "buzzlightyear163/stacked",
+  data: "https://raw.githubusercontent.com/buzzlightyear163/stacked/data/stack.json",
+  mint: null,
+  wallet: null,
+  x: null
+};
+const SNAP = /*SNAP*/null/*END*/;
+const BACKTEST = {
+  every: { label: "Buy every migration, last 48 h", pct: -43, note: "20 buys, 3 up" },
+  everyAll: { label: "Buy every migration, since Oct 13", pct: 315, note: "26 buys, median Rune −51%, two Runes carry it" },
+  made: { label: "Made it after 24 h, since Oct 13", pct: 23, note: "11 buys, median Rune −3%" },
+  made48: { label: "Made it after 24 h, last 48 h", pct: -19, note: "5 buys, median Rune −3%" },
+  picks: [["INSCRIBOOR", 491], ["OPCAT", 72], ["BITCOINER", -41], ["SHRINCS", -90], ["SATS", -3], ["BUDDY", -76], ["ORANGE", -50], ["RUNES", 0], ["QEPE", -43], ["TITCOIN", -3], ["QBTC", -2]]
+};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const hm = t => new Date(t).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hour12: false });
+const dt = t => { const d = new Date(t), now = new Date(); return (d.toDateString() === now.toDateString() ? "today " : d.toLocaleDateString([], { month: "short", day: "numeric" }) + " ") + hm(t) };
+const btc = s => { const b = (s || 0) / 1e8; return "₿" + (b === 0 ? "0" : b < 0.01 ? b.toFixed(5) : b < 1 ? b.toFixed(4) : b.toFixed(3)) };
+const usd = n => "$" + (n >= 1e6 ? (n / 1e6).toFixed(2) + "M" : n >= 1e3 ? Math.round(n / 1e3) + "k" : Math.round(n));
+const pct = p => (p > 0 ? "+" : p < 0 ? "−" : "") + Math.abs(Math.round(p)) + "%";
+const until = t => { const m = Math.round((Date.parse(t) - Date.now()) / 6e4); return m <= 0 ? "checking now" : m < 60 ? `in ${m}m` : `in ${Math.floor(m / 60)}h ${m % 60}m` };
+
+let S = SNAP;
+
+/* ---------- the vault ---------- */
+const W = 322, H = 29, DX = 50, DY = -22, X0 = 92, Y0 = 520, JIT = [0, 7, -5, 9, -7, 3, -9, 6, -3, 8, -2];
+function slab(x, y, name, val, i, top) {
+  const f = i % 2 ? "url(#f2)" : "url(#f1)";
+  return `<g${top ? ' class="new"' : ''}>
+  <path d="M${x} ${y}h${W}l${DX} ${DY}h${-W}z" fill="url(#tp)"/>
+  <path d="M${x + W} ${y}l${DX} ${DY}v${H}l${-DX} ${-DY}z" fill="url(#sd)"/>
+  <rect x="${x}" y="${y}" width="${W}" height="${H}" fill="${f}"/>
+  <path d="M${x} ${y + .5}h${W}" stroke="#ffe0b0" stroke-opacity=".55"/>
+  <text x="${x + 16}" y="${y + 19.5}" class="eng">${esc(name)}</text>
+  <text x="${x + 16}" y="${y + 20.5}" class="engl">${esc(name)}</text>
+  <text x="${x + W - 14}" y="${y + 19.5}" class="val" text-anchor="end">${esc(val)}</text></g>`;
+}
+function drawVault() {
+  const stack = (S?.stack || []).slice(-11);
+  const more = (S?.stack?.length || 0) - stack.length;
+  const deck = (S?.queue || []).filter(q => q.status !== "out").slice(0, 3);
+  let s = `<defs>
+  <linearGradient id="f1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffab45"/><stop offset="1" stop-color="#d8690c"/></linearGradient>
+  <linearGradient id="f2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f99a2c"/><stop offset="1" stop-color="#c95d08"/></linearGradient>
+  <linearGradient id="tp" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ffcf88"/><stop offset="1" stop-color="#ffb04f"/></linearGradient>
+  <linearGradient id="sd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a24c07"/><stop offset="1" stop-color="#6e3003"/></linearGradient>
+  <radialGradient id="pg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#2a1406"/><stop offset="1" stop-color="#120804"/></radialGradient></defs>
+  <style>.eng{font:700 13px "Inter Tight",sans-serif;letter-spacing:.09em;fill:#4a1e02}.engl{font:700 13px "Inter Tight",sans-serif;letter-spacing:.09em;fill:#ffd9a6;opacity:.28}.val{font:600 11.5px "JetBrains Mono",monospace;fill:#4a1e02}.dk{font:600 12px "Inter Tight",sans-serif;fill:#ffb547}.dkm{font:500 11px "JetBrains Mono",monospace;fill:#c9a27a}.big{font:600 15px "Inter Tight",sans-serif;fill:#e9dccd}.ring{fill:none;stroke:#f7931a}</style>`;
+  const cx = 282, cy = 300;
+  s += `<g><circle cx="${cx}" cy="${cy}" r="262" class="ring" stroke-opacity=".16" stroke-width="2"/><circle cx="${cx}" cy="${cy}" r="244" class="ring" stroke-opacity=".1" stroke-width="10"/><circle cx="${cx}" cy="${cy}" r="196" class="ring" stroke-opacity=".12"/><circle cx="${cx}" cy="${cy}" r="120" class="ring" stroke-opacity=".08"/>`;
+  for (let a = 0; a < 24; a++) s += `<rect x="${cx - 7}" y="${cy - 258}" width="14" height="22" rx="4" fill="#f7931a" fill-opacity=".1" transform="rotate(${a * 15} ${cx} ${cy})"/>`;
+  for (let a = 0; a < 72; a++) s += `<path d="M${cx} ${cy - 196}v${a % 6 ? 6 : 13}" stroke="#f7931a" stroke-opacity=".22" transform="rotate(${a * 5} ${cx} ${cy})"/>`;
+  s += `</g>`;
+  s += `<path d="M${X0 - 34} ${Y0 + H + 4}h${W + 68}l${DX + 10} ${DY - 4}h${-(W + 68)}z" fill="#3a1c07" opacity=".8"/>
+  <rect x="${X0 - 34}" y="${Y0 + H + 4}" width="${W + 68}" height="22" fill="url(#pg)" stroke="#f7931a" stroke-opacity=".35"/>
+  <path d="M${X0 + W + 34} ${Y0 + H + 4}l${DX + 10} ${DY - 4}v22l${-(DX + 10)} ${-(DY - 4)}z" fill="#1b0c04" stroke="#f7931a" stroke-opacity=".2"/>
+  <text x="${X0 + W / 2}" y="${Y0 + H + 19.5}" text-anchor="middle" class="dkm" style="letter-spacing:.3em">${more > 0 ? `+${more} MORE BELOW` : "THE STACK"}</text>`;
+  stack.forEach((r, i) => {
+    const ch = r.valueSats != null ? (r.valueSats / r.sats - 1) * 100 : 0;
+    s += slab(X0 + JIT[i % JIT.length], Y0 - i * H, r.t, pct(ch), i, i === stack.length - 1);
+  });
+  if (!stack.length) {
+    const ghosts = (S?.queue || []).filter(q => q.status !== "out").sort((a, b) => (b.status === "in line") - (a.status === "in line") || Date.parse(a.checkAt) - Date.parse(b.checkAt)).slice(0, 6);
+    ghosts.forEach((q, i) => {
+      const x = X0 + JIT[i], y = Y0 - i * H;
+      const lab = q.status === "in line" ? "made it · in line" : `${q.mcap >= (S?.rule?.minMcapUsd || 25000) ? "above" : "under"} the line · ${until(q.checkAt).replace("checking now", "checking")}`;
+      s += `<g><path d="M${x} ${y}h${W}l${DX} ${DY}h${-W}z" fill="#f7931a" fill-opacity="${i === ghosts.length - 1 ? .14 : .05}" stroke="#f7931a" stroke-opacity=".45" stroke-dasharray="4 4"/>
+      <path d="M${x + W} ${y}l${DX} ${DY}v${H}l${-DX} ${-DY}z" fill="#f7931a" fill-opacity=".04" stroke="#f7931a" stroke-opacity=".35" stroke-dasharray="4 4"/>
+      <rect x="${x}" y="${y}" width="${W}" height="${H}" fill="#0b0604" fill-opacity=".7"/>
+      <rect x="${x}" y="${y}" width="${W}" height="${H}" fill="#f7931a" fill-opacity="${q.status === "in line" ? .26 : .1}" stroke="#f7931a" stroke-opacity=".6" stroke-dasharray="4 4"/>
+      <text x="${x + 16}" y="${y + 19}" class="dk" style="letter-spacing:.08em">${esc(q.t)}</text><text x="${x + W - 14}" y="${y + 19}" class="dkm" text-anchor="end">${esc(lab)}</text></g>`;
+    });
+    const gy = Y0 - Math.max(ghosts.length, 1) * H - 40;
+    s += `<text x="${X0 + W / 2 + 20}" y="${gy}" text-anchor="middle" class="big">${ghosts.length ? "On deck. The first slab lands when one makes it." : "The first slab lands when a Rune makes it."}</text>`;
+    $("stack").innerHTML = s; $("count").textContent = "0 runes"; return;
+  }
+  const topY = Y0 - (stack.length - 1) * H;
+  const gap = 64;
+  deck.slice().reverse().forEach((q, k) => {
+    const j = deck.length - 1 - k, y = topY - gap - j * 36, x = X0 + 18 + j * 6;
+    const lab = q.status === "in line" ? "in line" : until(q.checkAt).replace("checking now", "checking");
+    s += `<g opacity="${.9 - j * .2}"><path d="M${x} ${y}h${W - 36}l${DX - 8} ${DY + 4}h${-(W - 36)}z" fill="#f7931a" fill-opacity=".05" stroke="#f7931a" stroke-opacity=".5" stroke-dasharray="4 4"/>
+    <rect x="${x}" y="${y}" width="${W - 36}" height="24" rx="2" fill="#f7931a" fill-opacity=".06" stroke="#f7931a" stroke-opacity=".55" stroke-dasharray="4 4"/>
+    <text x="${x + 14}" y="${y + 16.5}" class="dk">${esc(q.t)}</text><text x="${x + W - 50}" y="${y + 16.5}" class="dkm" text-anchor="end">${esc(lab)}</text></g>`;
+  });
+  if (deck.length) s += `<text x="${X0 + W + DX - 6}" y="${topY - gap - (deck.length - 1) * 36 + 16}" class="dkm">on deck</text>`;
+  $("stack").innerHTML = s;
+  const n = S?.stack?.length || 0;
+  $("count").textContent = `${n} ${n === 1 ? "rune" : "runes"}`;
+}
+
+/* ---------- numbers ---------- */
+function drawStats() {
+  const n = S?.stack?.length || 0, t = S?.totals || {}, b = S?.btcUsd || 0;
+  const vault = (t.valueSats || 0) + (S?.wbtcSats || 0);
+  $("s-n").textContent = n;
+  $("s-n2").textContent = n ? `last: ${S.stack[n - 1].t}, ${dt(S.stack[n - 1].at)}` : "one slab each, never sold";
+  $("s-val").textContent = btc(vault);
+  $("s-val2").textContent = b ? `${usd(vault / 1e8 * b)} · runes plus WBTC waiting` : "runes plus WBTC waiting";
+  $("s-fee").textContent = btc(S?.feesInSats || 0);
+  $("s-fee2").textContent = S?.claims?.length ? `${S.claims.length} claims, last ${dt(S.claims[S.claims.length - 1].at)}` : "in WBTC, from $STACKED trades";
+  const nx = (S?.queue || []).find(q => q.status === "in line") || (S?.queue || []).filter(q => q.status === "waiting").sort((a, b) => Date.parse(a.checkAt) - Date.parse(b.checkAt))[0];
+  $("s-next").textContent = nx ? nx.t : "–";
+  $("s-next2").textContent = !nx ? "no Rune migrated in 72 h" : nx.status === "in line" ? "made it, in line for a slab" : `made-it check ${until(nx.checkAt)}`;
+  if (S?.updated) $("upd").textContent = `engine read ${dt(S.updated)}`;
+}
+
+/* ---------- on deck ---------- */
+function drawQueue() {
+  const q = S?.queue || [], line = S?.rule?.minMcapUsd || 25000;
+  if (!q.length) { $("queue").innerHTML = `<div class="empty">No Etchy Rune has migrated in the last three days.</div>`; return }
+  const max = Math.max(line * 2.2, ...q.map(r => r.mcap));
+  $("queue").innerHTML = q.map(r => {
+    const w = Math.min(100, r.mcap / max * 100), l = line / max * 100;
+    const cls = r.status === "in line" ? "line" : r.status;
+    const st = r.status === "in line" ? "Made it · in line" : r.status === "out" ? "Out" : r.mcap >= line ? "Above the line" : "Under the line";
+    const clock = r.status === "waiting" ? `<b>Check ${esc(until(r.checkAt))}</b><small>at ${esc(hm(r.checkAt))} · migrated ${esc(dt(r.gradAt))}</small>` : `<b>Checked ${esc(dt(r.checkAt))}</b><small>migrated ${esc(dt(r.gradAt))}</small>`;
+    return `<div class="row">
+     <div class="who">${r.img ? `<img src="${esc(r.img)}" alt="" loading="lazy">` : `<span class="ph"></span>`}<div><b>${esc(r.t)}</b><small>${esc(r.venue === "PUMP" ? "pump.fun" : r.venue === "LAUNCHLAB" ? "Raydium" : "Meteora")} · organic ${Math.round(r.org)}</small></div></div>
+     <div class="clock">${clock}</div>
+     <div class="meter"><div class="bar"><i style="width:${w.toFixed(1)}%"></i><span class="ln" style="left:${l.toFixed(1)}%"></span></div><div class="barl"><span><b>${usd(r.mcap)}</b> now</span><span>line ${usd(line)}</span></div></div>
+     <span class="st ${cls}">${st}</span>
+     ${r.status === "out" && r.why ? `<div class="reason">Out: ${esc(r.why)}</div>` : ""}
+    </div>`;
+  }).join("");
+}
+
+/* ---------- ledger ---------- */
+function drawLedger() {
+  const st = S?.stack || [];
+  if (!st.length) return;
+  $("ledger-body").innerHTML = `<div class="tbl"><table><thead><tr><th>#</th><th>Rune</th><th>Stacked</th><th>Slab</th><th>Worth now</th><th>Change</th><th>Tx</th></tr></thead><tbody>${
+    st.slice().reverse().map(r => { const ch = r.valueSats != null ? (r.valueSats / r.sats - 1) * 100 : null; return `<tr><td class="n">${r.n}</td><td><b>${esc(r.t)}</b></td><td>${esc(dt(r.at))}</td><td class="n">${btc(r.sats)}</td><td class="n">${r.valueSats != null ? btc(r.valueSats) : "–"}</td><td class="n">${ch == null ? "–" : `<span class="${ch >= 0 ? "up" : "dn"}">${pct(ch)}</span>`}</td><td><a href="https://solscan.io/tx/${esc(r.tx)}" target="_blank" rel="noopener">view</a></td></tr>` }).join("")
+  }</tbody></table></div>`;
+}
+
+/* ---------- backtest ---------- */
+function drawWhy() {
+  const rows = [BACKTEST.every, BACKTEST.made48, BACKTEST.everyAll, BACKTEST.made];
+  const max = 100;
+  $("cmp").innerHTML = rows.map(r => {
+    const w = Math.min(50, Math.abs(r.pct) / max * 50), left = r.pct >= 0 ? 50 : 50 - w;
+    const col = r === BACKTEST.made || r === BACKTEST.made48 ? "linear-gradient(90deg,#f7931a,#ffb547)" : "rgba(246,239,230,.28)";
+    return `<div><div class="lbl"><span>${esc(r.label)}</span><b>${pct(r.pct)} in BTC</b></div><div class="track"><span class="zero"></span><i style="left:${left}%;width:${Math.max(w, .6)}%;background:${col}"></i></div><div class="barl"><span>${esc(r.note)}</span></div></div>`;
+  }).join("");
+  $("picks").innerHTML = BACKTEST.picks.map(([t, p]) => `<span>${esc(t)}<em style="color:${p >= 0 ? "var(--or2)" : "var(--red)"}">${pct(p)}</em></span>`).join("");
+}
+
+/* ---------- links ---------- */
+function drawLinks() {
+  const mint = S?.mint || CONFIG.mint, wallet = S?.wallet || CONFIG.wallet;
+  if (mint) {
+    document.querySelectorAll("[data-buy]").forEach(a => a.href = `https://pump.fun/coin/${mint}`);
+    $("ca").textContent = mint; $("ca-box").hidden = false;
+  }
+  if (wallet) document.querySelectorAll("[data-wallet]").forEach(a => a.href = `https://solscan.io/account/${wallet}`);
+  if (CONFIG.x) document.querySelectorAll("[data-x]").forEach(a => a.href = CONFIG.x);
+  $("cap").textContent = btc((S?.slabCap) || 150000);
+}
+$("copy").addEventListener("click", async () => { try { await navigator.clipboard.writeText($("ca").textContent); $("copy").textContent = "Copied" } catch (e) { $("copy").textContent = "Select it" } setTimeout(() => $("copy").textContent = "Copy CA", 1600) });
+
+function render() { drawVault(); drawStats(); drawQueue(); drawLedger(); drawLinks() }
+drawWhy(); render();
+
+async function pull() {
+  try {
+    const c = new AbortController(); const tm = setTimeout(() => c.abort(), 8000);
+    const r = await fetch(CONFIG.data + "?t=" + Math.floor(Date.now() / 60000), { signal: c.signal, cache: "no-store" });
+    clearTimeout(tm);
+    if (r.ok) { S = await r.json(); render() }
+  } catch (e) { }
+}
+pull(); setInterval(pull, 120000);
+setInterval(() => { drawVault(); drawStats(); drawQueue() }, 30000);
+
+/* ---------- halftone glow ---------- */
+const cv = $("dots");
+const dots = () => {
+  const r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1);
+  cv.width = r.width * d; cv.height = r.height * d;
+  const g = cv.getContext("2d"); g.scale(d, d);
+  const sp = 8, gx = r.width * .5, gy = r.height * .74, R = Math.max(r.width, r.height) * .62;
+  for (let y = sp / 2; y < r.height; y += sp) for (let x = sp / 2; x < r.width; x += sp) {
+    const v = Math.max(0, 1 - Math.hypot((x - gx) * .9, (y - gy) * 1.15) / R); if (v < .04) continue;
+    const a = v * v; g.fillStyle = `rgba(247,${Math.round(120 + 60 * a)},${Math.round(26 + 30 * a)},${.08 + .5 * a})`;
+    g.beginPath(); g.arc(x, y, .6 + 1.9 * a, 0, 6.283); g.fill();
+  }
+};
+const dotsObs = new ResizeObserver(dots); dotsObs.observe(cv);
+}
+</script>
+</body>
+</html>

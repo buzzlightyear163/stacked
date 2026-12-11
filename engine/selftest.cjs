@@ -1,0 +1,63 @@
+// Self-test: runs the engine's two moves against mainnet without signing or
+// sending anything. (1) the creator-fee claim, built for a real WBTC-paired
+// pump.fun coin's creator (Blip), and (2) a WBTC buy of a real migrated Etchy
+// Rune, simulated for a wallet that holds WBTC. Writes the result to argv[2].
+
+const fs = require("node:fs");
+const { Connection, PublicKey, VersionedTransaction, TransactionMessage, ComputeBudgetProgram } = require("@solana/web3.js");
+const { getAssociatedTokenAddressSync } = require("@solana/spl-token");
+const { OnlinePumpSdk } = require("@pump-fun/pump-sdk");
+const { WBTC, JUP, RPC, getJSON, claimIxs, quote, scanRunes } = require("./lib.cjs");
+
+const OUT = process.argv[2] || "selftest.json";
+const BLIP = { mint: "2V1VcRwbu9qpdfApnZ8iMwX8dTjZJK8eRy55jR5Upump", creator: "431SsmebtbeM7ProVpNxBZotY2rvkppCin2sNZ13vEkM" };
+
+async function simulate(conn, payer, ixs) {
+  const { blockhash } = await conn.getLatestBlockhash("confirmed");
+  const msg = new TransactionMessage({ payerKey: payer, recentBlockhash: blockhash, instructions: [ComputeBudgetProgram.setComputeUnitLimit({ units: 400000 }), ...ixs] }).compileToV0Message();
+  return (await conn.simulateTransaction(new VersionedTransaction(msg), { sigVerify: false, replaceRecentBlockhash: true })).value;
+}
+
+(async () => {
+  const conn = new Connection(RPC, "confirmed");
+  const online = new OnlinePumpSdk(conn);
+  const out = { at: new Date().toISOString(), rpc: RPC.replace(/api-key=.*/, "api-key=…") };
+
+  // 1. claim, exactly as the engine builds it, for Blip's creator
+  try {
+    const creator = new PublicKey(BLIP.creator);
+    const ixs = await claimIxs(conn, online, creator, new PublicKey(BLIP.mint));
+    const sim = await simulate(conn, creator, ixs);
+    out.claim = { ok: !sim.err, err: sim.err, ixCount: ixs.length, units: sim.unitsConsumed, logs: (sim.logs || []).filter(l => /Instruction:|failed|error/i.test(l)).slice(0, 20) };
+  } catch (e) { out.claim = { ok: false, error: e.message } }
+
+  // 2. a WBTC buy of the biggest Rune that migrated in the last 72 h
+  try {
+    const { runes } = await scanRunes();
+    const target = runes.filter(r => r.hAgo != null && r.hAgo <= 72 && r.pool).sort((a, b) => b.liq - a.liq)[0];
+    if (!target) throw new Error("no migrated Etchy Rune with a pool in 72 h");
+    let user = null, held = 0;
+    const sigs = await conn.getSignaturesForAddress(new PublicKey(target.pool), { limit: 40 });
+    for (const s of sigs.filter(x => !x.err)) {
+      const raw = await fetch(RPC, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "getTransaction", params: [s.signature, { maxSupportedTransactionVersion: 1, encoding: "json" }] }) }).then(r => r.json()).catch(() => null);
+      const payer = raw?.result?.transaction?.message?.accountKeys?.[0];
+      if (!payer) continue;
+      const pk = new PublicKey(payer);
+      try {
+        const bal = await conn.getTokenAccountBalance(getAssociatedTokenAddressSync(WBTC, pk, true));
+        if (+bal.value.amount >= 2000 && (await conn.getBalance(pk)) > 1e7) { user = pk; held = +bal.value.amount; break }
+      } catch (e) { }
+    }
+    const amount = user ? Math.min(10000, held) : 10000;
+    const q = await quote(target, amount);
+    const route = q.routePlan.map(h => h.swapInfo.label + " " + h.swapInfo.ammKey);
+    if (!user) { out.buy = { ok: null, skipped: "no wallet holding WBTC to simulate with; route checked by quote only", rune: target.t, route, impact: q.priceImpactPct }; throw null }
+    const s = await getJSON(`${JUP}/swap/v1/swap`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ quoteResponse: q, userPublicKey: user.toBase58(), wrapAndUnwrapSol: false, dynamicComputeUnitLimit: true }) });
+    const tx = VersionedTransaction.deserialize(Buffer.from(s.swapTransaction, "base64"));
+    const sim = await conn.simulateTransaction(tx, { sigVerify: false, replaceRecentBlockhash: true });
+    out.buy = { ok: !sim.value.err, wallet: user.toBase58(), err: sim.value.err, rune: target.t, mint: target.mint, route, inSats: q.inAmount, out: q.outAmount, impact: q.priceImpactPct, units: sim.value.unitsConsumed, logs: (sim.value.logs || []).filter(l => /Instruction:|failed|error/i.test(l)).slice(0, 20) };
+  } catch (e) { if (e) out.buy = { ok: false, error: e.message } }
+
+  fs.writeFileSync(OUT, JSON.stringify(out, null, 1));
+  console.log(JSON.stringify(out, null, 1));
+})();

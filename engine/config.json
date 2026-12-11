@@ -1,0 +1,20 @@
+{
+  "mint": null,
+  "wallet": null,
+  "rule": {
+    "checkAfterH": 24,
+    "buyWindowH": 72,
+    "minMcapUsd": 25000,
+    "minOrg": 40,
+    "minLiqUsd": 4000
+  },
+  "slab": {
+    "slotsPerDay": 6,
+    "minSats": 10000,
+    "maxSats": 150000
+  },
+  "maxBuysPerRun": 4,
+  "maxPoolShare": 0.02,
+  "maxImpact": 0.03,
+  "slippageBps": 500
+}
