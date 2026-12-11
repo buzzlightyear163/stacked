@@ -1,0 +1,17 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:"Inter Tight";font-weight:500;src:url(node_modules/@fontsource/inter-tight/files/inter-tight-latin-500-normal.woff2)}
+@font-face{font-family:"Inter Tight";font-weight:600;src:url(node_modules/@fontsource/inter-tight/files/inter-tight-latin-600-normal.woff2)}
+@font-face{font-family:"Inter Tight";font-weight:700;src:url(node_modules/@fontsource/inter-tight/files/inter-tight-latin-700-normal.woff2)}
+@font-face{font-family:"Inter Tight";font-weight:800;src:url(node_modules/@fontsource/inter-tight/files/inter-tight-latin-800-normal.woff2)}
+@font-face{font-family:"JetBrains Mono";font-weight:500;src:url(node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2)}
+*{margin:0;box-sizing:border-box}html,body{width:1024px;height:1024px;overflow:hidden}
+#a{position:relative;width:1024px;height:1024px;overflow:hidden;background:radial-gradient(65% 55% at 50% 60%,#2e1405 0%,#0f0703 60%,#060302 100%)}
+canvas,svg{position:absolute;inset:0;width:100%;height:100%}
+</style><script src="gfx.js"></script></head><body><div id="a"><canvas id="cv"></canvas><svg id="sv" viewBox="0 0 1024 1024"></svg></div>
+<script>
+document.fonts.ready.then(()=>{ 
+dots(cv,512,660,620,11,[247,147,26],1.3);
+const u=6.2, w=80*u, h=100*u, ox=512-w/2-34, oy=512-h/2+40;
+sv.innerHTML = FILTERS + `<ellipse cx="512" cy="${oy+h+26}" rx="300" ry="40" fill="#f7931a" opacity=".25" filter="url(#blur)"/>` + sMark(ox,oy,u,MAT.orange,.75);
+ ; window.DONE=1 });
+</script></body></html>

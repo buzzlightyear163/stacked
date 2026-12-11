@@ -1,0 +1,35 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:"Inter Tight";font-weight:500;src:url(node_modules/@fontsource/inter-tight/files/inter-tight-latin-500-normal.woff2)}
+@font-face{font-family:"Inter Tight";font-weight:600;src:url(node_modules/@fontsource/inter-tight/files/inter-tight-latin-600-normal.woff2)}
+@font-face{font-family:"Inter Tight";font-weight:700;src:url(node_modules/@fontsource/inter-tight/files/inter-tight-latin-700-normal.woff2)}
+@font-face{font-family:"Inter Tight";font-weight:800;src:url(node_modules/@fontsource/inter-tight/files/inter-tight-latin-800-normal.woff2)}
+@font-face{font-family:"JetBrains Mono";font-weight:500;src:url(node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2)}
+*{margin:0;box-sizing:border-box}html,body{width:1600px;height:900px;overflow:hidden}
+#a{position:relative;width:1600px;height:900px;overflow:hidden;background:radial-gradient(55% 75% at 74% 62%,#3d1a06 0%,#140904 55%,#070403 100%)}
+canvas,svg{position:absolute;inset:0;width:100%;height:100%}
+</style><script src="gfx.js"></script></head><body><div id="a"><canvas id="cv"></canvas><svg id="sv" viewBox="0 0 1600 900"></svg><style>
+.t{position:absolute;font-family:"Inter Tight";color:#f6efe6}
+.h{font-weight:800;letter-spacing:-.035em;line-height:1}
+.sub{font-weight:500;color:#e8b77a}
+.chip{display:inline-flex;align-items:center;gap:12px;padding:10px 20px 10px 16px;border-radius:999px;border:1.5px solid rgba(255,166,77,.35);background:rgba(255,150,50,.08);font-weight:600;color:#f3e3cf}
+.chip i{width:12px;height:12px;border-radius:50%;background:#f7931a;box-shadow:0 0 0 6px rgba(247,147,26,.2),0 0 18px #f7931a}
+.steps{display:flex;gap:12px;align-items:center;font-weight:600;color:#f3e3cf}
+.steps span{padding:12px 18px;border-radius:14px;border:1.5px solid rgba(255,166,77,.22);background:rgba(255,150,50,.06)}
+.steps b{color:#f7931a;font-weight:700}
+.tk{font-family:"JetBrains Mono";font-weight:500;color:#f7931a}
+</style><div class="t" style="left:96px;top:96px"><span class="chip" style="font-size:24px"><i></i>Live · paired with WBTC on pump.fun</span></div>
+<div class="t h" style="left:92px;top:200px;font-size:104px">Stacks every<br>rune that<br>makes it.</div>
+<div class="t sub" style="left:96px;top:540px;font-size:30px;max-width:640px;line-height:1.35;color:#e9d6c0">Every fee buys an equal slab of each Etchy Rune still standing 24 hours after it migrates. Nothing is ever sold.</div>
+<div class="t steps" style="left:96px;top:700px;font-size:24px"><span>Migrates</span><b>→</b><span>24 h later ≥ $25k</span><b>→</b><span>Stacked for good</span></div>
+<div class="t tk" style="left:98px;top:800px;font-size:30px">$STACKED</div></div>
+<script>
+document.fonts.ready.then(()=>{ 
+dots(cv,1180,560,640,11,[247,147,26],1.35);
+const L=[0,1,2,3,4].map(i=>({w:330,d:200,h:44,x:[0,6,-4,5,-2][i],y:[0,-4,5,-3,2][i]}));
+L.push({w:330,d:200,h:44,x:3,y:-2,m:MAT.orange});
+const sc=1.08, o=[1180-56*sc, 470];
+sv.innerHTML = FILTERS + door(1180,450,420,'#f7931a',.75)
+ + `<ellipse cx="1190" cy="${o[1]+265*sc}" rx="380" ry="60" fill="#f7931a" opacity=".22" filter="url(#blur)"/>`
+ + `<g transform="translate(${o[0]},${o[1]}) scale(${sc})">`+stack([0,0],L,MAT.graphite)+`</g>`;
+ ; window.DONE=1 });
+</script></body></html>

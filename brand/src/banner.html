@@ -1,0 +1,29 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:"Inter Tight";font-weight:500;src:url(node_modules/@fontsource/inter-tight/files/inter-tight-latin-500-normal.woff2)}
+@font-face{font-family:"Inter Tight";font-weight:600;src:url(node_modules/@fontsource/inter-tight/files/inter-tight-latin-600-normal.woff2)}
+@font-face{font-family:"Inter Tight";font-weight:700;src:url(node_modules/@fontsource/inter-tight/files/inter-tight-latin-700-normal.woff2)}
+@font-face{font-family:"Inter Tight";font-weight:800;src:url(node_modules/@fontsource/inter-tight/files/inter-tight-latin-800-normal.woff2)}
+@font-face{font-family:"JetBrains Mono";font-weight:500;src:url(node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2)}
+*{margin:0;box-sizing:border-box}html,body{width:1500px;height:500px;overflow:hidden}
+#a{position:relative;width:1500px;height:500px;overflow:hidden;background:radial-gradient(55% 90% at 78% 55%,#3a1906 0%,#130904 55%,#070403 100%)}
+canvas,svg{position:absolute;inset:0;width:100%;height:100%}
+</style><script src="gfx.js"></script></head><body><div id="a"><canvas id="cv"></canvas><svg id="sv" viewBox="0 0 1500 500"></svg><style>
+.t{position:absolute;font-family:"Inter Tight";color:#f6efe6}
+.h{font-weight:800;letter-spacing:-.035em;line-height:1}
+.sub{font-weight:500;color:#e8b77a}
+.chip{display:inline-flex;align-items:center;gap:12px;padding:10px 20px 10px 16px;border-radius:999px;border:1.5px solid rgba(255,166,77,.35);background:rgba(255,150,50,.08);font-weight:600;color:#f3e3cf}
+.chip i{width:12px;height:12px;border-radius:50%;background:#f7931a;box-shadow:0 0 0 6px rgba(247,147,26,.2),0 0 18px #f7931a}
+.steps{display:flex;gap:12px;align-items:center;font-weight:600;color:#f3e3cf}
+.steps span{padding:12px 18px;border-radius:14px;border:1.5px solid rgba(255,166,77,.22);background:rgba(255,150,50,.06)}
+.steps b{color:#f7931a;font-weight:700}
+.tk{font-family:"JetBrains Mono";font-weight:500;color:#f7931a}
+</style><div class="t h" style="left:96px;top:92px;font-size:74px">Stacks every rune<br>that makes it.</div>
+<div class="t sub" style="left:98px;top:262px;font-size:27px">Etchy Runes, bought with WBTC. Never sold.</div></div>
+<script>
+document.fonts.ready.then(()=>{ 
+dots(cv,1130,270,520,10,[247,147,26],1.3);
+sv.innerHTML = FILTERS + door(1130,250,410,'#f7931a',1) + door(1130,250,250,'#ffb547',.6)
+ + `<circle cx="1130" cy="250" r="70" fill="#f7931a" opacity=".35" filter="url(#blur)"/><circle cx="1130" cy="250" r="26" fill="#ffcf88" opacity=".9" filter="url(#glow)"/>`
+ + `<g stroke="#ffb547" stroke-opacity=".5" stroke-width="3" stroke-linecap="round">${[0,60,120,180,240,300].map(a=>`<line x1="1130" y1="250" x2="${1130+Math.cos(a*Math.PI/180)*120}" y2="${250+Math.sin(a*Math.PI/180)*120}"/>`).join("")}</g>`;
+ ; window.DONE=1 });
+</script></body></html>
