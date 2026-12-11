@@ -7,7 +7,8 @@ const fs = require("node:fs");
 const { Connection, PublicKey, VersionedTransaction, TransactionMessage, ComputeBudgetProgram } = require("@solana/web3.js");
 const { getAssociatedTokenAddressSync } = require("@solana/spl-token");
 const { OnlinePumpSdk } = require("@pump-fun/pump-sdk");
-const { WBTC, JUP, RPC, getJSON, claimIxs, quote, scanRunes } = require("./lib.cjs");
+const { WBTC, WSOL, JUP, RPC, getJSON, claimIxs, quote, scanRunes, launchlabInfo, tokenBal, Raydium, TxVersion, LAUNCHPAD_PROGRAM, getPdaCreatorVault } = require("./lib.cjs");
+const RAYDIUM_PLATFORM = "4Bu96XjU84XjPDSpveTVf6LYGCkfW5FK7SNkREWcEfV4";
 
 const OUT = process.argv[2] || "selftest.json";
 const BLIP = { mint: "2V1VcRwbu9qpdfApnZ8iMwX8dTjZJK8eRy55jR5Upump", creator: "431SsmebtbeM7ProVpNxBZotY2rvkppCin2sNZ13vEkM" };
@@ -30,6 +31,32 @@ async function simulate(conn, payer, ixs) {
     const sim = await simulate(conn, creator, ixs);
     out.claim = { ok: !sim.err, err: sim.err, ixCount: ixs.length, units: sim.unitsConsumed, logs: (sim.logs || []).filter(l => /Instruction:|failed|error/i.test(l)).slice(0, 20) };
   } catch (e) { out.claim = { ok: false, error: e.message } }
+
+  // 1b. Raydium LaunchLab: decode real coins on Raydium's own platform, and claim the
+  // creator fee, exactly as the engine builds it, for a creator who is owed some
+  try {
+    const list = await getJSON(`https://launch-mint-v1.raydium.io/get/list?platformId=${RAYDIUM_PLATFORM}&sort=lastTrade&size=60&mintType=default&includeNsfw=false`);
+    const rows = list?.data?.rows || [];
+    const decoded = [];
+    for (const r of rows.slice(0, 25)) {
+      const info = await launchlabInfo(conn, new PublicKey(r.mint)).catch(e => ({ error: e.message }));
+      if (info && !info.error) decoded.push({ sym: r.symbol, platform: info.platform?.name, creatorFeeRate: info.platform ? +info.platform.creatorFeeRate.toString() / 1e4 : null, migrated: !!info.cpmm, cpmmCreatorOwed: info.cpmm ? info.cpmm.creatorFeesMintB.toString() : null });
+      if (decoded.length >= 8) break;
+    }
+    let sim = null;
+    for (const r of rows) {
+      const creator = new PublicKey(r.creator);
+      const owed = await tokenBal(conn, getPdaCreatorVault(LAUNCHPAD_PROGRAM, creator, WSOL).publicKey);
+      if (owed < 1000000n) continue;
+      const ray = await Raydium.load({ connection: conn, owner: creator, disableLoadToken: true, cluster: "mainnet" });
+      const { transaction } = await ray.launchpad.claimCreatorFee({ programId: LAUNCHPAD_PROGRAM, mintB: WSOL, txVersion: TxVersion.V0 });
+      const res = (await conn.simulateTransaction(transaction, { sigVerify: false, replaceRecentBlockhash: true })).value;
+      sim = { ok: !res.err, err: res.err, creator: r.creator, coin: r.symbol, owedSol: Number(owed) / 1e9, units: res.unitsConsumed, logs: (res.logs || []).filter(l => /Instruction:|failed|error/i.test(l)).slice(0, 12) };
+      break;
+    }
+    const wq = await getJSON(`${JUP}/swap/v1/quote?inputMint=${WSOL.toBase58()}&outputMint=${WBTC.toBase58()}&amount=100000000&slippageBps=100`);
+    out.launchlab = { decoded, claimCreatorFee: sim || { ok: null, skipped: "no creator owed fees in the sample" }, solToWbtc: { inSol: 0.1, outSats: +wq.outAmount, route: wq.routePlan.map(h => h.swapInfo.label) } };
+  } catch (e) { out.launchlab = { ok: false, error: e.message } }
 
   // 2. a WBTC buy of the biggest Rune that migrated in the last 72 h
   try {

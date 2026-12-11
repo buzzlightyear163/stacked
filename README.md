@@ -2,7 +2,7 @@
 
 **Stacks every rune that makes it.**
 
-$STACKED launchas på pump.fun med Custom Pair **WBTC**, så alla creator fees kommer i WBTC. Motorn claimar dem och köper en lika stor "slab" av varje Etchy-rune som fortfarande står kvar 24 timmar efter att den migrerat. Den säljer aldrig. Hela stacken syns live på sajten.
+$STACKED launchas på **Raydium LaunchLab** (Raydiums egen plattform), parad mot **SOL**. Motorn claimar avgifterna som valv-plånboken har rätt till (creator fee på kurvan, creator fee i CPMM-poolen efter migrationen, och plattformsavgiften om coinen ligger på en plattform där valv-plånboken är claim-plånbok), växlar all SOL den claimat till WBTC och köper en lika stor "slab" av varje Etchy-rune som fortfarande står kvar 24 timmar efter att den migrerat. Den säljer aldrig. Hela stacken syns live på sajten.
 
 - Sajt: `site/` (statisk, deployas av Vercel). Källa: `src/index.src.html`, bygg med `python3 build.py`.
 - Motor: `engine/` (körs av GitHub Actions var 5:e minut, `.github/workflows/stack.yml`).
@@ -26,10 +26,14 @@ Allt kan ändras i `engine/config.json`.
 - Made it efter 24 h sedan 13 okt: 11 köp, +23 %, median −3 %.
 
 ## Launch, steg för steg
-1. Skapa en **ny plånbok** som bara är valvet. Lägg ~0,05 SOL i den (för avgifter).
-2. Launcha på pump.fun **från den plånboken**: Custom Pair = **WBTC**, creator fee **1 %** (max), **Holder Rewards av**.
-3. Skicka CA och plånbokens publika adress till Claude. De läggs in i `engine/config.json` och i `CONFIG` i `src/index.src.html`.
-4. Lägg plånbokens privata nyckel som GitHub-secret **STACK_KEY**: repo → Settings → Secrets and variables → Actions → New repository secret. Klistra aldrig in nyckeln i en chatt.
-5. Valfritt: en Helius-RPC som secret **RPC_URL** (stabilare än gratis-RPC).
+CA: `HxdBJ2P4incDpfpPRz2Vm8aME3ZiJhfUFsDbTPpwJFvW`
+Valv-plånbok: `Hu8HtmpwMNFe3XCru1ghZk6vN41STE1SKypmc4HcieDE`
+
+1. Launcha på raydium.io/launchpad **från valv-plånboken**, parad mot SOL, med den förgenererade CA:n.
+2. Lägg valv-plånbokens privata nyckel som GitHub-secret **STACK_KEY**: repo → Settings → Secrets and variables → Actions → New repository secret. Klistra aldrig in nyckeln i en chatt.
+3. Lämna lite SOL kvar i plånboken (~0,05) för transaktionsavgifter. Motorn rör bara SOL den själv claimat, plus WBTC i plånboken.
+4. Valfritt: en Helius-RPC som secret **RPC_URL** (stabilare än gratis-RPC).
 
 Utan STACK_KEY skannar motorn bara (sajten visar kön och domarna live), den köper ingenting.
+
+**Avgifterna på Raydiums egen plattform:** skaparen får 0,05 % av varje trade på kurvan och 0,05 % i poolen efter migrationen. Raydium tar 0,75 %. Launchar du i stället via en egen plattform med valv-plånboken som claim-plånbok, claimar motorn plattformsavgiften automatiskt.

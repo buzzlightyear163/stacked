@@ -1,6 +1,7 @@
 {
-  "mint": null,
-  "wallet": null,
+  "venue": "launchlab",
+  "mint": "HxdBJ2P4incDpfpPRz2Vm8aME3ZiJhfUFsDbTPpwJFvW",
+  "wallet": "Hu8HtmpwMNFe3XCru1ghZk6vN41STE1SKypmc4HcieDE",
   "rule": {
     "checkAfterH": 24,
     "buyWindowH": 72,
@@ -16,5 +17,7 @@
   "maxBuysPerRun": 4,
   "maxPoolShare": 0.02,
   "maxImpact": 0.03,
-  "slippageBps": 500
+  "slippageBps": 500,
+  "minClaimLamports": 5000000,
+  "minSwapLamports": 10000000
 }

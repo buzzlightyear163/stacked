@@ -11,6 +11,9 @@ const { TOKEN_PROGRAM_ID, getAssociatedTokenAddressSync } = require("@solana/spl
 const { PUMP_SDK, canonicalPumpPoolPdaWithQuote } = require("@pump-fun/pump-sdk");
 const { PUMP_AMM_SDK } = require("@pump-fun/pump-swap-sdk");
 const { PublicKey } = require("@solana/web3.js");
+const RAY = require("@raydium-io/raydium-sdk-v2");
+const { Raydium, TxVersion, LAUNCHPAD_PROGRAM, CREATE_CPMM_POOL_PROGRAM, LaunchpadPool, PlatformConfig, CpmmPoolInfoLayout, getPdaLaunchpadPoolId, getPdaCreatorVault, getPdaPlatformVault, getCpmmPdaPoolId } = RAY;
+const WSOL = new PublicKey("So11111111111111111111111111111111111111112");
 
 const CONFIG = JSON.parse(fs.readFileSync(path.join(__dirname, "config.json"), "utf8"));
 const RULE = CONFIG.rule;
@@ -131,6 +134,83 @@ async function sendIxs(conn, kp, ixs, cu = 400000) {
   return sig;
 }
 
+/* ---------- 3b. Raydium LaunchLab: claim what this wallet is owed, in SOL ---------- */
+// The wallet that launches $STACKED is its creator. On LaunchLab it can be owed:
+//  - the creator fee from the bonding curve (a vault per creator, per quote mint),
+//  - the platform fee, if the coin launched on a platform whose claim wallet is this wallet,
+//  - the CPMM creator fee once the coin has migrated.
+// Each one is read first and only claimed when there is something worth a transaction.
+async function tokenBal(conn, acct) {
+  try { return BigInt((await conn.getTokenAccountBalance(acct, "confirmed")).value.amount) } catch (e) { return 0n }
+}
+
+async function launchlabInfo(conn, mint) {
+  const poolId = getPdaLaunchpadPoolId(LAUNCHPAD_PROGRAM, mint, WSOL).publicKey;
+  const pi = await conn.getAccountInfo(poolId);
+  if (!pi) return null;
+  const pool = LaunchpadPool.decode(pi.data);
+  const pa = await conn.getAccountInfo(pool.platformId);
+  const platform = pa ? PlatformConfig.decode(pa.data) : null;
+  let cpmm = null;
+  if (platform) {
+    for (const [a, b] of [[mint, WSOL], [WSOL, mint]]) {
+      const id = getCpmmPdaPoolId(CREATE_CPMM_POOL_PROGRAM, platform.cpConfigId, a, b).publicKey;
+      const ci = await conn.getAccountInfo(id);
+      if (ci) { cpmm = { id, ...CpmmPoolInfoLayout.decode(ci.data) }; break }
+    }
+  }
+  return { poolId, pool, platform, cpmm };
+}
+
+async function launchlabClaims(conn, kp, mint) {
+  const done = [], min = BigInt(CONFIG.minClaimLamports || 5000000);
+  const info = await launchlabInfo(conn, mint);
+  if (!info) throw new Error("no LaunchLab pool for this mint yet");
+  const me = kp.publicKey;
+  let raydium = null;
+  const ray = async () => raydium || (raydium = await Raydium.load({ connection: conn, owner: kp, disableLoadToken: true, cluster: "mainnet", blockhashCommitment: "confirmed" }));
+  const send = async (kind, built) => { const { txId } = await built.execute({ sendAndConfirm: true }); done.push({ kind, tx: txId }); log("claimed", kind, txId) };
+  const cu = { units: 400000, microLamports: 50000 };
+
+  // 1. creator fee from the curve
+  const cv = getPdaCreatorVault(LAUNCHPAD_PROGRAM, me, WSOL).publicKey;
+  if (await tokenBal(conn, cv) >= min) {
+    try { await send("creator fee", await (await ray()).launchpad.claimCreatorFee({ programId: LAUNCHPAD_PROGRAM, mintB: WSOL, txVersion: TxVersion.V0, computeBudgetConfig: cu })) } catch (e) { log("creator fee claim failed", e.message) }
+  }
+  // 2. platform fee, only when this wallet is the platform's claim wallet
+  if (info.platform && info.platform.platformClaimFeeWallet.equals(me)) {
+    if (BigInt(info.pool.platformFee.toString()) >= min) {
+      try { await send("platform fee", await (await ray()).launchpad.claimPlatformFee({ programId: LAUNCHPAD_PROGRAM, platformId: info.pool.platformId, platformClaimFeeWallet: me, poolId: info.poolId, mintB: WSOL, vaultB: info.pool.vaultB, txVersion: TxVersion.V0, computeBudgetConfig: cu })) } catch (e) { log("platform fee claim failed", e.message) }
+    }
+    const pv = getPdaPlatformVault(LAUNCHPAD_PROGRAM, info.pool.platformId, WSOL).publicKey;
+    if (await tokenBal(conn, pv) >= min) {
+      try { await send("platform vault", await (await ray()).launchpad.claimVaultPlatformFee({ programId: LAUNCHPAD_PROGRAM, platformId: info.pool.platformId, mintB: WSOL, claimFeeWallet: me, txVersion: TxVersion.V0, computeBudgetConfig: cu })) } catch (e) { log("platform vault claim failed", e.message) }
+    }
+  }
+  // 3. after migration: the CPMM creator fee
+  if (info.cpmm && info.cpmm.poolCreator.equals(me)) {
+    const owed = BigInt(info.cpmm.creatorFeesMintA.toString()) + BigInt(info.cpmm.creatorFeesMintB.toString());
+    if (owed > 0n) {
+      try {
+        const r = await ray();
+        const { poolInfo, poolKeys } = await r.cpmm.getPoolInfoFromRpc(info.cpmm.id.toBase58());
+        await send("pool creator fee", await r.cpmm.collectCreatorFees({ poolInfo, poolKeys, programId: CREATE_CPMM_POOL_PROGRAM, txVersion: TxVersion.V0, computeBudgetConfig: cu }));
+      } catch (e) { log("pool creator fee claim failed", e.message) }
+    }
+  }
+  return { done, migrated: !!info.cpmm, platform: info.platform ? { id: info.pool.platformId.toBase58(), name: info.platform.name, feeRate: +info.platform.feeRate.toString() / 1e4, creatorFeeRate: +info.platform.creatorFeeRate.toString() / 1e4, mine: info.platform.platformClaimFeeWallet.equals(me) } : null };
+}
+
+// Claimed fees land as wrapped SOL. All of it is swapped into WBTC at once, so the vault holds Bitcoin.
+async function wsolToWbtc(conn, kp) {
+  const ata = getAssociatedTokenAddressSync(WSOL, kp.publicKey, false, TOKEN_PROGRAM_ID);
+  const bal = await tokenBal(conn, ata);
+  if (bal < BigInt(CONFIG.minSwapLamports || 10000000)) return null;
+  const q = await getJSON(`${JUP}/swap/v1/quote?inputMint=${WSOL.toBase58()}&outputMint=${WBTC.toBase58()}&amount=${bal}&slippageBps=100`);
+  const sig = await buy(conn, kp, q);
+  return { lamports: Number(bal), sats: +q.outAmount, tx: sig };
+}
+
 /* ---------- 4. buy a slab of the Rune with WBTC ---------- */
 // Etchy Runes trade against WBTC on PumpSwap, Meteora or Raydium. Jupiter finds
 // the pool; at most two hops, so the WBTC really lands in the Rune's market.
@@ -160,4 +240,4 @@ async function runePrices() {
   return { by, btcUsd: j.btcUsd || null };
 }
 
-module.exports = { CONFIG, RULE, WBTC, JUP, ETCHY, RPC, H, log, sleep, getJSON, scanRunes, verdict, wbtcBalance, claimIxs, sendIxs, quote, buy, runePrices };
+module.exports = { CONFIG, RULE, WBTC, WSOL, JUP, ETCHY, RPC, H, log, sleep, getJSON, scanRunes, verdict, wbtcBalance, claimIxs, sendIxs, quote, buy, runePrices, launchlabInfo, launchlabClaims, wsolToWbtc, tokenBal, Raydium, TxVersion, LAUNCHPAD_PROGRAM, getPdaCreatorVault };

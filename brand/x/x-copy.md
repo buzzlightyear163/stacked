@@ -1,5 +1,8 @@
 # STACKED – X-kit
 
+CA: HxdBJ2P4incDpfpPRz2Vm8aME3ZiJhfUFsDbTPpwJFvW (Raydium LaunchLab, parad mot SOL)
+Valv-plånbok: Hu8HtmpwMNFe3XCru1ghZk6vN41STE1SKypmc4HcieDE
+
 ## Namn, ticker, handle och domän
 Nuvarande: **STACKED ($STACKED) – Stacks every rune that makes it.**
 
@@ -18,13 +21,13 @@ Visningsnamn: STACKED
 $STACKED is a WBTC-paired coin whose fees buy every Etchy Rune still standing 24 hours after it migrates, one slab each, never sold.
 
 ## Bio
-Manifest (147):
+Manifest (155):
 ```
-Most Bitcoin Runes don't last a day. This vault buys every Etchy Rune that does, with fees paid in WBTC. One slab each, never sold. All of it live.
+Most Bitcoin Runes don't last a day. This vault buys every Etchy Rune that does, with its fees turned into WBTC. One slab each, never sold. All of it live.
 ```
-Överblick (152):
+Överblick (159):
 ```
-Fees in WBTC buy every Etchy Rune still standing 24 h after it migrates.
+Fees turned into WBTC buy every Etchy Rune still standing 24 h after migrating.
 · The vault: the stack, live
 · On deck: the 24 h clock
 · The ledger: every slab
@@ -32,11 +35,11 @@ Fees in WBTC buy every Etchy Rune still standing 24 h after it migrates.
 Webbplats: stacked-vault.vercel.app (eller domänen när den är köpt)
 Plats: The vault, on Solana
 
-## Launch-inlägg (562, bild: brand/launch.png)
+## Launch-inlägg (577, bild: brand/launch.png)
 ```
 Dozens of real Bitcoin Runes launch on Etchy every day. Most are gone by morning.
 
-$STACKED waits out the first day. Its WBTC fees buy every Rune still standing 24 h after it migrates. One slab each. Never sold.
+$STACKED waits out the first day. Its fees, swapped into WBTC, buy every Rune still standing 24 h after it migrates. One slab each. Never sold.
 
 Open the vault: [länk]
 
@@ -49,21 +52,21 @@ The rule: still $25k+ a day after migrating, organic score 40+, and the biggest 
 Stacks every rune that makes it.
 ```
 
-Svar 1 (106):
+Svar 1 (84):
 ```
-CA: [CA]
+CA: HxdBJ2P4incDpfpPRz2Vm8aME3ZiJhfUFsDbTPpwJFvW
 
-The only CA. Paired with WBTC on pump.fun.
+The only CA. On Raydium LaunchLab.
 ```
 
 ## Efter launch
-1. Första timmarna – CA och kärnan (244)
+1. Första timmarna – CA och kärnan (255)
 ```
 One coin for the Runes meta, holding only the Runes that made it.
 
-Fees arrive in WBTC and stack every Etchy Rune still standing a day after it migrates. Nothing is sold.
+Its fees are swapped into WBTC and stack every Etchy Rune still standing a day after it migrates. Nothing is sold.
 
-CA: [CA]
+CA: HxdBJ2P4incDpfpPRz2Vm8aME3ZiJhfUFsDbTPpwJFvW
 [länk]
 ```
 

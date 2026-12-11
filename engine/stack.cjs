@@ -57,13 +57,31 @@ function loadState() {
     const online = new OnlinePumpSdk(conn);
 
     /* claim */
-    try {
-      const before = await wbtcBalance(conn, kp.publicKey);
-      const sig = await sendIxs(conn, kp, await claimIxs(conn, online, kp.publicKey, new PublicKey(CONFIG.mint)));
-      const got = Number(await wbtcBalance(conn, kp.publicKey) - before);
-      if (got > 0) { state.feesInSats += got; state.claims.push({ sats: got, tx: sig, at: new Date().toISOString() }); state.claims = state.claims.slice(-300) }
-      log(`claimed ${got} sats`, sig);
-    } catch (e) { run.notes.push("claim: " + e.message.slice(0, 160)); log("claim failed", e.message) }
+    if (CONFIG.venue === "pump") {
+      try {
+        const before = await wbtcBalance(conn, kp.publicKey);
+        const sig = await sendIxs(conn, kp, await claimIxs(conn, online, kp.publicKey, new PublicKey(CONFIG.mint)));
+        const got = Number(await wbtcBalance(conn, kp.publicKey) - before);
+        if (got > 0) { state.feesInSats += got; state.claims.push({ sats: got, tx: sig, at: new Date().toISOString() }); state.claims = state.claims.slice(-300) }
+        log(`claimed ${got} sats`, sig);
+      } catch (e) { run.notes.push("claim: " + e.message.slice(0, 160)); log("claim failed", e.message) }
+    } else {
+      // Raydium LaunchLab: fees are owed in SOL; claim them, then swap all of it into WBTC
+      try {
+        const c = await launchlabClaims(conn, kp, new PublicKey(CONFIG.mint));
+        state.launchlab = { platform: c.platform, migrated: c.migrated };
+        for (const d of c.done) state.claims.push({ kind: d.kind, tx: d.tx, at: new Date().toISOString() });
+      } catch (e) { run.notes.push("claim: " + e.message.slice(0, 160)); log("claim failed", e.message) }
+      try {
+        const w = await wsolToWbtc(conn, kp);
+        if (w) {
+          state.feesInSats += w.sats; state.feesInLamports = (state.feesInLamports || 0) + w.lamports;
+          state.claims.push({ kind: "to WBTC", lamports: w.lamports, sats: w.sats, tx: w.tx, at: new Date().toISOString() });
+          log(`swapped ${w.lamports / 1e9} SOL into ${w.sats} sats`, w.tx);
+        }
+      } catch (e) { run.notes.push("to WBTC: " + e.message.slice(0, 160)); log("swap to WBTC failed", e.message) }
+      state.claims = state.claims.slice(-300);
+    }
 
     /* the slab: one size for every Rune stacked that day */
     let pot = Number(await wbtcBalance(conn, kp.publicKey));
