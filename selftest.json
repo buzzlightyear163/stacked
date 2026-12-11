@@ -1,0 +1,103 @@
+{
+ "at": "2026-12-11T16:06:01.006Z",
+ "rpc": "https://solana-rpc.publicnode.com",
+ "claim": {
+  "ok": true,
+  "err": null,
+  "ixCount": 4,
+  "units": 84988,
+  "logs": [
+   "Program log: Instruction: SweepCreatorFee",
+   "Program log: Instruction: SweepCreatorFee",
+   "Program log: Instruction: CollectCoinCreatorFee",
+   "Program log: Instruction: CollectCreatorFeeV2"
+  ]
+ },
+ "launchlab": {
+  "decoded": [
+   {
+    "sym": "KORE",
+    "platform": "Raydium",
+    "creatorFeeRate": 0.05,
+    "migrated": false,
+    "cpmmCreatorOwed": null
+   },
+   {
+    "sym": "USD1",
+    "platform": "Raydium",
+    "creatorFeeRate": 0.05,
+    "migrated": false,
+    "cpmmCreatorOwed": null
+   },
+   {
+    "sym": "ETH",
+    "platform": "Raydium",
+    "creatorFeeRate": 0.05,
+    "migrated": false,
+    "cpmmCreatorOwed": null
+   },
+   {
+    "sym": "USD1",
+    "platform": "Raydium",
+    "creatorFeeRate": 0.05,
+    "migrated": false,
+    "cpmmCreatorOwed": null
+   },
+   {
+    "sym": "GPanda",
+    "platform": "Raydium",
+    "creatorFeeRate": 0.05,
+    "migrated": false,
+    "cpmmCreatorOwed": null
+   },
+   {
+    "sym": "SFC",
+    "platform": "Raydium",
+    "creatorFeeRate": 0.05,
+    "migrated": false,
+    "cpmmCreatorOwed": null
+   },
+   {
+    "sym": "LFRG",
+    "platform": "Raydium",
+    "creatorFeeRate": 0.05,
+    "migrated": false,
+    "cpmmCreatorOwed": null
+   },
+   {
+    "sym": "USD1",
+    "platform": "Raydium",
+    "creatorFeeRate": 0.05,
+    "migrated": false,
+    "cpmmCreatorOwed": null
+   }
+  ],
+  "claimCreatorFee": {
+   "ok": true,
+   "err": null,
+   "creator": "2XcxjkWPh8ujwscDDs9dHtE8F5v6N9mQ4s1fHWfwexsJ",
+   "from": "KITSU",
+   "owedSol": 0.005810073,
+   "units": 32572,
+   "logs": [
+    "Program log: Instruction: ClaimCreatorFee"
+   ]
+  },
+  "solToWbtc": {
+   "inSol": 0.1,
+   "outSats": 12187,
+   "route": [
+    "Meteora DLMM"
+   ]
+  }
+ },
+ "buy": {
+  "ok": null,
+  "skipped": "no wallet holding WBTC to simulate with; route checked by quote only",
+  "rune": "MOONCAT",
+  "route": [
+   "Pump.fun Amm 1EZ9JtLTgvYYSqkYsmT2ai5EWrd4Ua7Ea7ADy2nN3PH"
+  ],
+  "impact": "0.001483344218536775711846621"
+ }
+}
