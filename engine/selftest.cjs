@@ -56,8 +56,8 @@ async function simulate(conn, payer, ixs) {
     const uniq = [...new Map([...cands, ...rows, ...wide].map(r => [r.creator, r])).values()];
     const vaults = uniq.map(r => getPdaCreatorVault(LAUNCHPAD_PROGRAM, new PublicKey(r.creator), WSOL).publicKey);
     let sim = null, owedFound = 0;
-    for (let i = 0; i < uniq.length && !sim; i += 100) {
-      const accs = await conn.getMultipleParsedAccounts(vaults.slice(i, i + 100));
+    for (let i = 0; i < uniq.length && !sim; i += 10) {
+      const accs = await conn.getMultipleParsedAccounts(vaults.slice(i, i + 10));
       for (let k = 0; k < accs.value.length && !sim; k++) {
         const amt = BigInt(accs.value[k]?.data?.parsed?.info?.tokenAmount?.amount || 0);
         if (amt <= 0n) continue;
