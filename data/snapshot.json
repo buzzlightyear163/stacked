@@ -139,12 +139,13 @@
    "venue": "METEORA",
    "gradAt": "2026-12-08T21:45:15Z",
    "checkAt": "2026-12-09T21:45:15.000Z",
-   "mcap": 31049,
+   "mcap": 31250,
    "org": 42.7,
-   "liq": 5795,
+   "liq": 5836,
    "img": "https://api.etchy.fun/api/launch/ea303023-9c1b-4e11-ab05-d1daa3fc42ce/image?view=square",
    "status": "in line",
-   "why": ""
+   "why": "",
+   "checkedAt": "2026-12-11T15:21:23.601Z"
   },
   {
    "t": "ORANGE",
@@ -152,12 +153,13 @@
    "venue": "PUMP",
    "gradAt": "2026-12-09T15:45:54Z",
    "checkAt": "2026-12-10T15:45:54.000Z",
-   "mcap": 13058,
+   "mcap": 13532,
    "org": 41.9,
-   "liq": 3271,
+   "liq": 3352,
    "img": "https://api.etchy.fun/api/launch/06f5d631-8a6c-4143-9acc-6c3500104f4a/image?view=square",
    "status": "out",
-   "why": "$13k, under $25k, liquidity $3k"
+   "why": "$13k, under $25k, liquidity $3k",
+   "checkedAt": "2026-12-11T15:21:23.601Z"
   },
   {
    "t": "HOLD",
@@ -165,12 +167,13 @@
    "venue": "PUMP",
    "gradAt": "2026-12-09T21:34:40Z",
    "checkAt": "2026-12-10T21:34:40.000Z",
-   "mcap": 4844,
+   "mcap": 4896,
    "org": 0,
    "liq": 1415,
    "img": "https://api.etchy.fun/api/launch/fefce0b4-6a3b-43a5-a8cc-a614c1a0f666/image?view=square",
    "status": "out",
-   "why": "$5k, under $25k, organic 0, under 40, liquidity $1k"
+   "why": "$5k, under $25k, organic 0, under 40, liquidity $1k",
+   "checkedAt": "2026-12-11T15:21:23.601Z"
   },
   {
    "t": "RUNES",
@@ -178,12 +181,13 @@
    "venue": "PUMP",
    "gradAt": "2026-12-10T00:28:16Z",
    "checkAt": "2026-12-11T00:28:16.000Z",
-   "mcap": 29047,
+   "mcap": 29356,
    "org": 47.9,
    "liq": 8938,
    "img": "https://api.etchy.fun/api/launch/627a7ba4-be96-4ae7-94e8-c8edd7c6e087/image?view=square",
    "status": "in line",
-   "why": ""
+   "why": "",
+   "checkedAt": "2026-12-11T15:21:23.601Z"
   },
   {
    "t": "QEPE",
@@ -191,12 +195,13 @@
    "venue": "PUMP",
    "gradAt": "2026-12-10T00:46:38Z",
    "checkAt": "2026-12-11T00:46:38.000Z",
-   "mcap": 17576,
+   "mcap": 17619,
    "org": 52.4,
-   "liq": 4705,
+   "liq": 4691,
    "img": "https://api.etchy.fun/api/launch/4d809d12-e315-47a0-bf90-9a2d5d127f29/image?view=square",
    "status": "out",
-   "why": "$18k, under $25k"
+   "why": "$18k, under $25k",
+   "checkedAt": "2026-12-11T15:21:23.601Z"
   },
   {
    "t": "TITCOIN",
@@ -204,12 +209,13 @@
    "venue": "PUMP",
    "gradAt": "2026-12-10T01:25:59Z",
    "checkAt": "2026-12-11T01:25:59.000Z",
-   "mcap": 38400,
+   "mcap": 38524,
    "org": 54.8,
-   "liq": 7113,
+   "liq": 7117,
    "img": "https://api.etchy.fun/api/launch/bf1b8fe8-9f66-45ee-8f51-959ef3194f1c/image?view=square",
    "status": "in line",
-   "why": ""
+   "why": "",
+   "checkedAt": "2026-12-11T15:21:23.601Z"
   },
   {
    "t": "HYPNOTOAD",
@@ -217,12 +223,13 @@
    "venue": "PUMP",
    "gradAt": "2026-12-10T11:51:46Z",
    "checkAt": "2026-12-11T11:51:46.000Z",
-   "mcap": 5307,
+   "mcap": 5364,
    "org": 45.3,
    "liq": 1492,
    "img": "https://api.etchy.fun/api/launch/23b29add-d7b7-4cf2-bbec-0fb26f352ab7/image?view=square",
    "status": "out",
-   "why": "$5k, under $25k, liquidity $1k"
+   "why": "$5k, under $25k, liquidity $1k",
+   "checkedAt": "2026-12-11T15:21:23.601Z"
   },
   {
    "t": "QBTC",
@@ -230,12 +237,13 @@
    "venue": "PUMP",
    "gradAt": "2026-12-10T14:25:08Z",
    "checkAt": "2026-12-11T14:25:08.000Z",
-   "mcap": 26528,
-   "org": 58.6,
-   "liq": 5493,
+   "mcap": 26750,
+   "org": 58,
+   "liq": 5554,
    "img": "https://api.etchy.fun/api/launch/9b7e0297-7027-4f92-b707-1771c67be71d/image?view=square",
    "status": "in line",
-   "why": ""
+   "why": "",
+   "checkedAt": "2026-12-11T15:21:23.601Z"
   },
   {
    "t": "LHASO",
@@ -243,12 +251,13 @@
    "venue": "PUMP",
    "gradAt": "2026-12-10T14:54:37Z",
    "checkAt": "2026-12-11T14:54:37.000Z",
-   "mcap": 7737,
-   "org": 42.5,
-   "liq": 2082,
+   "mcap": 7830,
+   "org": 40.9,
+   "liq": 2097,
    "img": "https://api.etchy.fun/api/launch/fb849f0b-85bb-4a30-8e9e-f6f73877bbec/image?view=square",
    "status": "out",
-   "why": "$8k, under $25k, liquidity $2k"
+   "why": "$8k, under $25k, liquidity $2k",
+   "checkedAt": "2026-12-11T15:21:23.601Z"
   },
   {
    "t": "BITCH",
@@ -256,12 +265,13 @@
    "venue": "METEORA",
    "gradAt": "2026-12-10T14:57:05Z",
    "checkAt": "2026-12-11T14:57:05.000Z",
-   "mcap": 3793,
-   "org": 44.2,
-   "liq": 2049,
+   "mcap": 3747,
+   "org": 42.9,
+   "liq": 2040,
    "img": "https://api.etchy.fun/api/launch/dd244b23-920f-4c73-a504-74d180f6511f/image?view=square",
    "status": "out",
-   "why": "$4k, under $25k, liquidity $2k"
+   "why": "$4k, under $25k, liquidity $2k",
+   "checkedAt": "2026-12-11T15:21:23.601Z"
   },
   {
    "t": "BABYBTC",
@@ -269,12 +279,13 @@
    "venue": "PUMP",
    "gradAt": "2026-12-10T15:53:39Z",
    "checkAt": "2026-12-11T15:53:39.000Z",
-   "mcap": 5118,
-   "org": 59.1,
-   "liq": 2643,
+   "mcap": 4644,
+   "org": 59.2,
+   "liq": 2483,
    "img": "https://api.etchy.fun/api/launch/d852dfa0-7e76-48fd-ba03-2df67dd7aaa9/image?view=square",
    "status": "waiting",
-   "why": ""
+   "why": "",
+   "checkedAt": null
   },
   {
    "t": "YHCTE",
@@ -282,12 +293,13 @@
    "venue": "METEORA",
    "gradAt": "2026-12-10T16:36:29Z",
    "checkAt": "2026-12-11T16:36:29.000Z",
-   "mcap": 11139,
+   "mcap": 11320,
    "org": 47.5,
-   "liq": 3635,
+   "liq": 3688,
    "img": "https://api.etchy.fun/api/launch/34860655-ea7f-4c5b-8f64-9ffef3c32069/image?view=square",
    "status": "waiting",
-   "why": ""
+   "why": "",
+   "checkedAt": null
   },
   {
    "t": "BITCORN",
@@ -295,12 +307,13 @@
    "venue": "METEORA",
    "gradAt": "2026-12-10T16:46:55Z",
    "checkAt": "2026-12-11T16:46:55.000Z",
-   "mcap": 22853,
+   "mcap": 22369,
    "org": 61.2,
-   "liq": 5000,
+   "liq": 4960,
    "img": "https://api.etchy.fun/api/launch/09d94953-fa77-474a-9ca3-8354a7ff9c50/image?view=square",
    "status": "waiting",
-   "why": ""
+   "why": "",
+   "checkedAt": null
   },
   {
    "t": "YHCTE",
@@ -308,12 +321,13 @@
    "venue": "METEORA",
    "gradAt": "2026-12-10T16:49:46Z",
    "checkAt": "2026-12-11T16:49:46.000Z",
-   "mcap": 12019,
-   "org": 48.6,
-   "liq": 3319,
+   "mcap": 10375,
+   "org": 48.7,
+   "liq": 3032,
    "img": "https://api.etchy.fun/api/launch/92eefefe-7790-4ae5-99ab-143549ffbf38/image?view=square",
    "status": "waiting",
-   "why": ""
+   "why": "",
+   "checkedAt": null
   },
   {
    "t": "ABTC",
@@ -321,12 +335,13 @@
    "venue": "PUMP",
    "gradAt": "2026-12-10T18:14:53Z",
    "checkAt": "2026-12-11T18:14:53.000Z",
-   "mcap": 48771,
-   "org": 62.5,
-   "liq": 8620,
+   "mcap": 45520,
+   "org": 62.8,
+   "liq": 8231,
    "img": "https://api.etchy.fun/api/launch/dd09c3af-8071-419c-a34c-8d1cbe05d3e6/image?view=square",
    "status": "waiting",
-   "why": ""
+   "why": "",
+   "checkedAt": null
   },
   {
    "t": "BITBUX",
@@ -334,12 +349,13 @@
    "venue": "PUMP",
    "gradAt": "2026-12-10T22:18:27Z",
    "checkAt": "2026-12-11T22:18:27.000Z",
-   "mcap": 8528,
+   "mcap": 8539,
    "org": 63.2,
-   "liq": 3016,
+   "liq": 3011,
    "img": "https://api.etchy.fun/api/launch/5d8566ed-b02a-4933-a8fe-2f1a89a837ff/image?view=square",
    "status": "waiting",
-   "why": ""
+   "why": "",
+   "checkedAt": null
   },
   {
    "t": "BITTY",
@@ -347,12 +363,13 @@
    "venue": "PUMP",
    "gradAt": "2026-12-11T00:51:56Z",
    "checkAt": "2026-12-12T00:51:56.000Z",
-   "mcap": 5588,
+   "mcap": 5271,
    "org": 35.6,
-   "liq": 1560,
+   "liq": 1483,
    "img": "https://api.etchy.fun/api/launch/2c6c3b48-68ec-4ab2-8ba6-e21358f5e41a/image?view=square",
    "status": "waiting",
-   "why": ""
+   "why": "",
+   "checkedAt": null
   },
   {
    "t": "MOONCAT",
@@ -360,12 +377,13 @@
    "venue": "PUMP",
    "gradAt": "2026-12-11T01:02:08Z",
    "checkAt": "2026-12-12T01:02:08.000Z",
-   "mcap": 366713,
+   "mcap": 335920,
    "org": 75,
-   "liq": 53835,
+   "liq": 50560,
    "img": "https://api.etchy.fun/api/launch/f6bf3c61-4926-44f8-a55e-29c817d53efd/image?view=square",
    "status": "waiting",
-   "why": ""
+   "why": "",
+   "checkedAt": null
   },
   {
    "t": "MOONCAT",
@@ -373,12 +391,13 @@
    "venue": "METEORA",
    "gradAt": "2026-12-11T01:04:09Z",
    "checkAt": "2026-12-12T01:04:09.000Z",
-   "mcap": 1100,
+   "mcap": 1112,
    "org": 0,
    "liq": 1119,
    "img": "https://api.etchy.fun/api/launch/01dc4e07-7551-4b3a-bf09-19d7116655d2/image?view=square",
    "status": "waiting",
-   "why": ""
+   "why": "",
+   "checkedAt": null
   },
   {
    "t": "MOONCAT",
@@ -386,12 +405,13 @@
    "venue": "PUMP",
    "gradAt": "2026-12-11T01:16:01Z",
    "checkAt": "2026-12-12T01:16:01.000Z",
-   "mcap": 3044,
+   "mcap": 3076,
    "org": 34.7,
    "liq": 903,
    "img": "https://api.etchy.fun/api/launch/48b7c2cd-1b85-4e33-b79b-162400ea7d05/image?view=square",
    "status": "waiting",
-   "why": ""
+   "why": "",
+   "checkedAt": null
   },
   {
    "t": "BITTY",
@@ -399,12 +419,13 @@
    "venue": "METEORA",
    "gradAt": "2026-12-11T01:57:25Z",
    "checkAt": "2026-12-12T01:57:25.000Z",
-   "mcap": 5342,
+   "mcap": 5405,
    "org": 49.6,
-   "liq": 7848,
+   "liq": 7866,
    "img": "https://api.etchy.fun/api/launch/0d8d33e9-a49f-4531-9e4b-38829a6471ef/image?view=square",
    "status": "waiting",
-   "why": ""
+   "why": "",
+   "checkedAt": null
   },
   {
    "t": "BERTCOIN",
@@ -412,12 +433,13 @@
    "venue": "PUMP",
    "gradAt": "2026-12-11T02:16:44Z",
    "checkAt": "2026-12-12T02:16:44.000Z",
-   "mcap": 2988,
+   "mcap": 3020,
    "org": 42.1,
    "liq": 629,
    "img": "https://api.etchy.fun/api/launch/68d49dd7-1c72-4a35-ad67-cc53c88ed455/image?view=square",
    "status": "waiting",
-   "why": ""
+   "why": "",
+   "checkedAt": null
   },
   {
    "t": "NEKO",
@@ -425,12 +447,13 @@
    "venue": "METEORA",
    "gradAt": "2026-12-11T02:21:17Z",
    "checkAt": "2026-12-12T02:21:17.000Z",
-   "mcap": 3142,
+   "mcap": 3175,
    "org": 36.7,
    "liq": 1851,
    "img": "https://api.etchy.fun/api/launch/e281fdab-b884-4c36-8b77-a08e1c840025/image?view=square",
    "status": "waiting",
-   "why": ""
+   "why": "",
+   "checkedAt": null
   },
   {
    "t": "BUDDY",
@@ -438,12 +461,13 @@
    "venue": "PUMP",
    "gradAt": "2026-12-11T02:46:00Z",
    "checkAt": "2026-12-12T02:46:00.000Z",
-   "mcap": 3253,
-   "org": 49.2,
-   "liq": 736,
+   "mcap": 3282,
+   "org": 49.3,
+   "liq": 739,
    "img": "https://api.etchy.fun/api/launch/cf634094-67bc-499b-913e-a616e77b006d/image?view=square",
    "status": "waiting",
-   "why": ""
+   "why": "",
+   "checkedAt": null
   },
   {
    "t": "BOB",
@@ -451,12 +475,13 @@
    "venue": "PUMP",
    "gradAt": "2026-12-11T04:40:35Z",
    "checkAt": "2026-12-12T04:40:35.000Z",
-   "mcap": 2623,
-   "org": 40.7,
+   "mcap": 2650,
+   "org": 40.8,
    "liq": 451,
    "img": "https://api.etchy.fun/api/launch/734fef17-d0bf-4f55-ae2f-acaf87f3dddb/image?view=square",
    "status": "waiting",
-   "why": ""
+   "why": "",
+   "checkedAt": null
   },
   {
    "t": "RANDSEND",
@@ -464,15 +489,16 @@
    "venue": "METEORA",
    "gradAt": "2026-12-11T05:00:05Z",
    "checkAt": "2026-12-12T05:00:05.000Z",
-   "mcap": 3067,
-   "org": 51,
-   "liq": 1834,
+   "mcap": 2904,
+   "org": 50,
+   "liq": 1792,
    "img": "https://api.etchy.fun/api/launch/cce855e5-28a8-406c-bc10-d144d79c367b/image?view=square",
    "status": "waiting",
-   "why": ""
+   "why": "",
+   "checkedAt": null
   }
  ],
- "btcUsd": 45923.38983294144,
+ "btcUsd": 46411.70636124519,
  "totals": {
   "runes": 0,
   "costSats": 0,
@@ -488,11 +514,11 @@
  "slabCap": 150000,
  "mint": null,
  "wallet": null,
- "updated": "2026-12-11T15:21:28.700Z",
+ "updated": "2026-12-11T15:35:32.673Z",
  "lastRun": {
-  "at": "2026-12-11T15:21:23.601Z",
+  "at": "2026-12-11T15:35:24.061Z",
   "notes": [
-   "dry run"
+   "scan only: wallet key or mint not set yet"
   ],
   "sources": {
    "etchy": 645,
