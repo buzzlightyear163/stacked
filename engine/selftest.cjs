@@ -43,30 +43,33 @@ async function simulate(conn, payer, ixs) {
       if (info && !info.error) decoded.push({ sym: r.symbol, platform: info.platform ? Buffer.from(info.platform.name).toString().replace(/\0/g, '') : null, creatorFeeRate: info.platform ? +info.platform.creatorFeeRate.toString() / 1e4 : null, migrated: !!info.cpmm, cpmmCreatorOwed: info.cpmm ? info.cpmm.creatorFeesMintB.toString() : null });
       if (decoded.length >= 8) break;
     }
-    let sim = null, checked = 0;
-    // creator vaults are per creator and quote mint across every platform, so look wider for one that is owed something
-    const wide = (await getJSON(`https://launch-mint-v1.raydium.io/get/list?sort=lastTrade&size=100&mintType=default&includeNsfw=false`))?.data?.rows || [];
-    // creators who claim often: the fee payers of recent claims against LaunchLab's creator-fee vault authority
+    // candidates: creators who claimed lately (fee payers of recent claims against the
+    // creator-fee vault authority), then creators from the lists; vault balances read in batches
     const AUTH = new PublicKey("9sHpTfmVpCfP2zexRNK6j38NBchMv1RWpdXPK5NEcZan");
-    const recentClaimers = [];
-    for (const sg of (await conn.getSignaturesForAddress(AUTH, { limit: 50 })).filter(x => !x.err).slice(0, 30)) {
+    const cands = [];
+    for (const sg of (await conn.getSignaturesForAddress(AUTH, { limit: 40 })).filter(x => !x.err).slice(0, 20)) {
       const t = await conn.getTransaction(sg.signature, { maxSupportedTransactionVersion: 0 }).catch(() => null);
       const k = t?.transaction?.message?.staticAccountKeys?.[0] || t?.transaction?.message?.accountKeys?.[0];
-      if (k) recentClaimers.push({ creator: k.toBase58(), symbol: "recent claimer" });
+      if (k) cands.push({ creator: k.toBase58(), symbol: "recent claimer" });
     }
-    wide.unshift(...recentClaimers);
-    const seen = new Set();
-    for (const r of [...rows, ...wide]) {
-      if (seen.has(r.creator)) continue; seen.add(r.creator); checked++;
-      const creator = new PublicKey(r.creator);
-      const owed = await tokenBal(conn, getPdaCreatorVault(LAUNCHPAD_PROGRAM, creator, WSOL).publicKey);
-      if (owed <= 0n) continue;
-      const ray = await Raydium.load({ connection: conn, owner: creator, disableLoadToken: true, cluster: "mainnet" });
-      const { transaction } = await ray.launchpad.claimCreatorFee({ programId: LAUNCHPAD_PROGRAM, mintB: WSOL, txVersion: TxVersion.V0 });
-      const res = (await conn.simulateTransaction(transaction, { sigVerify: false, replaceRecentBlockhash: true })).value;
-      sim = { ok: !res.err, err: res.err, creator: r.creator, coin: r.symbol, owedSol: Number(owed) / 1e9, units: res.unitsConsumed, logs: (res.logs || []).filter(l => /Instruction:|failed|error/i.test(l)).slice(0, 12) };
-      break;
+    const wide = (await getJSON(`https://launch-mint-v1.raydium.io/get/list?sort=lastTrade&size=100&mintType=default&includeNsfw=false`).catch(() => null))?.data?.rows || [];
+    const uniq = [...new Map([...cands, ...rows, ...wide].map(r => [r.creator, r])).values()];
+    const vaults = uniq.map(r => getPdaCreatorVault(LAUNCHPAD_PROGRAM, new PublicKey(r.creator), WSOL).publicKey);
+    let sim = null, owedFound = 0;
+    for (let i = 0; i < uniq.length && !sim; i += 100) {
+      const accs = await conn.getMultipleParsedAccounts(vaults.slice(i, i + 100));
+      for (let k = 0; k < accs.value.length && !sim; k++) {
+        const amt = BigInt(accs.value[k]?.data?.parsed?.info?.tokenAmount?.amount || 0);
+        if (amt <= 0n) continue;
+        owedFound++;
+        const r = uniq[i + k], creator = new PublicKey(r.creator);
+        const ray = await Raydium.load({ connection: conn, owner: creator, disableLoadToken: true, cluster: "mainnet" });
+        const { transaction } = await ray.launchpad.claimCreatorFee({ programId: LAUNCHPAD_PROGRAM, mintB: WSOL, txVersion: TxVersion.V0 });
+        const res = (await conn.simulateTransaction(transaction, { sigVerify: false, replaceRecentBlockhash: true })).value;
+        sim = { ok: !res.err, err: res.err, creator: r.creator, from: r.symbol, owedSol: Number(amt) / 1e9, units: res.unitsConsumed, logs: (res.logs || []).filter(l => /Instruction:|failed|error/i.test(l)).slice(0, 12) };
+      }
     }
+    const checked = uniq.length;
     const wq = await getJSON(`${JUP}/swap/v1/quote?inputMint=${WSOL.toBase58()}&outputMint=${WBTC.toBase58()}&amount=100000000&slippageBps=100`);
     out.launchlab = { decoded, claimCreatorFee: sim || { ok: null, skipped: `no creator owed fees among ${checked} checked` }, solToWbtc: { inSol: 0.1, outSats: +wq.outAmount, route: wq.routePlan.map(h => h.swapInfo.label) } };
   } catch (e) { out.launchlab = { ok: false, error: e.message } }
