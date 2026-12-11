@@ -198,7 +198,7 @@ async function launchlabClaims(conn, kp, mint) {
       } catch (e) { log("pool creator fee claim failed", e.message) }
     }
   }
-  return { done, migrated: !!info.cpmm, platform: info.platform ? { id: info.pool.platformId.toBase58(), name: info.platform.name, feeRate: +info.platform.feeRate.toString() / 1e4, creatorFeeRate: +info.platform.creatorFeeRate.toString() / 1e4, mine: info.platform.platformClaimFeeWallet.equals(me) } : null };
+  return { done, migrated: !!info.cpmm, platform: info.platform ? { id: info.pool.platformId.toBase58(), name: Buffer.from(info.platform.name).toString().replace(/\0/g, ''), feeRate: +info.platform.feeRate.toString() / 1e4, creatorFeeRate: +info.platform.creatorFeeRate.toString() / 1e4, mine: info.platform.platformClaimFeeWallet.equals(me) } : null };
 }
 
 // Claimed fees land as wrapped SOL. All of it is swapped into WBTC at once, so the vault holds Bitcoin.
