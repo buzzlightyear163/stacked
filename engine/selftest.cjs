@@ -46,6 +46,15 @@ async function simulate(conn, payer, ixs) {
     let sim = null, checked = 0;
     // creator vaults are per creator and quote mint across every platform, so look wider for one that is owed something
     const wide = (await getJSON(`https://launch-mint-v1.raydium.io/get/list?sort=lastTrade&size=100&mintType=default&includeNsfw=false`))?.data?.rows || [];
+    // creators who claim often: the fee payers of recent claims against LaunchLab's creator-fee vault authority
+    const AUTH = new PublicKey("9sHpTfmVpCfP2zexRNK6j38NBchMv1RWpdXPK5NEcZan");
+    const recentClaimers = [];
+    for (const sg of (await conn.getSignaturesForAddress(AUTH, { limit: 50 })).filter(x => !x.err).slice(0, 30)) {
+      const t = await conn.getTransaction(sg.signature, { maxSupportedTransactionVersion: 0 }).catch(() => null);
+      const k = t?.transaction?.message?.staticAccountKeys?.[0] || t?.transaction?.message?.accountKeys?.[0];
+      if (k) recentClaimers.push({ creator: k.toBase58(), symbol: "recent claimer" });
+    }
+    wide.unshift(...recentClaimers);
     const seen = new Set();
     for (const r of [...rows, ...wide]) {
       if (seen.has(r.creator)) continue; seen.add(r.creator); checked++;
