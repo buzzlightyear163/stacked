@@ -114,7 +114,7 @@ function loadState() {
   state.queue = recent.filter(r => !bought.has(r.mint)).map(r => {
     const v = state.verdicts[r.mint];
     const status = !v ? "waiting" : v.ok ? "in line" : "out";
-    return { t: r.t, mint: r.mint, venue: r.venue, gradAt: r.gradAt, checkAt: new Date(Date.parse(r.gradAt) + RULE.checkAfterH * H).toISOString(), mcap: r.mcap, org: r.org, liq: r.liq, img: r.img, status, why: v?.why || "" };
+    return { t: r.t, mint: r.mint, venue: r.venue, gradAt: r.gradAt, checkAt: new Date(Date.parse(r.gradAt) + RULE.checkAfterH * H).toISOString(), mcap: r.mcap, org: r.org, liq: r.liq, img: r.img, status, why: v?.why || "", checkedAt: v?.at || null };
   }).filter(q => q.status !== "out" || Date.now() - Date.parse(q.checkAt) < 24 * H)
     .sort((a, b) => Date.parse(a.checkAt) - Date.parse(b.checkAt));
 

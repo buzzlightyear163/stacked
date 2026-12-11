@@ -131,6 +131,7 @@ h1{margin:22px 0 18px;font-size:clamp(40px,4.3vw,62px);line-height:1.02;letter-s
 .st.line{color:#1a0b00;background:var(--or2)}
 .st.out{color:var(--mute);border:1px solid rgba(255,255,255,.12)}
 .reason{grid-column:1/-1;margin-top:-6px;font-size:13px;color:var(--mute)}
+.more{justify-self:center;margin-top:8px;background:none;color:var(--ink);cursor:pointer;font-family:inherit}
 .empty{padding:28px;border-radius:18px;border:1px dashed rgba(255,166,77,.3);color:var(--soft);text-align:center}
 @media(max-width:760px){.row{grid-template-columns:minmax(0,1fr) auto}.row .clock{grid-column:1/-1;order:3}.row .meter{grid-column:1/-1;order:4}.st{order:2}}
 </style>
@@ -271,6 +272,7 @@ const pct = p => (p > 0 ? "+" : p < 0 ? "−" : "") + Math.abs(Math.round(p)) + 
 const until = t => { const m = Math.round((Date.parse(t) - Date.now()) / 6e4); return m <= 0 ? "checking now" : m < 60 ? `in ${m}m` : `in ${Math.floor(m / 60)}h ${m % 60}m` };
 
 let S = SNAP;
+let showAll = false;
 
 /* ---------- the vault ---------- */
 const W = 322, H = 29, DX = 50, DY = -22, X0 = 92, Y0 = 520, JIT = [0, 7, -5, 9, -7, 3, -9, 6, -3, 8, -2];
@@ -359,20 +361,24 @@ function drawStats() {
 function drawQueue() {
   const q = S?.queue || [], line = S?.rule?.minMcapUsd || 25000;
   if (!q.length) { $("queue").innerHTML = `<div class="empty">No Etchy Rune has migrated in the last three days.</div>`; return }
-  const max = Math.max(line * 2.2, ...q.map(r => r.mcap));
-  $("queue").innerHTML = q.map(r => {
+  const rank = r => r.status === "in line" ? 0 : r.status === "waiting" ? 1 : 2;
+  const all = q.slice().sort((a, b) => rank(a) - rank(b) || (rank(a) === 2 ? Date.parse(b.checkAt) - Date.parse(a.checkAt) : Date.parse(a.checkAt) - Date.parse(b.checkAt)));
+  const list = showAll ? all : all.slice(0, 8);
+  const max = Math.max(line * 2.2, ...list.map(r => Math.min(r.mcap, line * 6)));
+  $("queue").innerHTML = list.map(r => {
     const w = Math.min(100, r.mcap / max * 100), l = line / max * 100;
     const cls = r.status === "in line" ? "line" : r.status;
     const st = r.status === "in line" ? "Made it · in line" : r.status === "out" ? "Out" : r.mcap >= line ? "Above the line" : "Under the line";
-    const clock = r.status === "waiting" ? `<b>Check ${esc(until(r.checkAt))}</b><small>at ${esc(hm(r.checkAt))} · migrated ${esc(dt(r.gradAt))}</small>` : `<b>Checked ${esc(dt(r.checkAt))}</b><small>migrated ${esc(dt(r.gradAt))}</small>`;
+    const clock = r.status === "waiting" ? `<b>Check ${esc(until(r.checkAt))}</b><small>at ${esc(hm(r.checkAt))} · migrated ${esc(dt(r.gradAt))}</small>` : `<b>Checked ${esc(dt(r.checkedAt || r.checkAt))}</b><small>migrated ${esc(dt(r.gradAt))}</small>`;
     return `<div class="row">
-     <div class="who">${r.img ? `<img src="${esc(r.img)}" alt="" loading="lazy">` : `<span class="ph"></span>`}<div><b>${esc(r.t)}</b><small>${esc(r.venue === "PUMP" ? "pump.fun" : r.venue === "LAUNCHLAB" ? "Raydium" : "Meteora")} · organic ${Math.round(r.org)}</small></div></div>
+     <div class="who">${r.img ? `<img src="${esc(r.img)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">` : `<span class="ph"></span>`}<div><b>${esc(r.t)}</b><small>${esc(r.venue === "PUMP" ? "pump.fun" : r.venue === "LAUNCHLAB" ? "Raydium" : "Meteora")} · organic ${Math.round(r.org)}</small></div></div>
      <div class="clock">${clock}</div>
      <div class="meter"><div class="bar"><i style="width:${w.toFixed(1)}%"></i><span class="ln" style="left:${l.toFixed(1)}%"></span></div><div class="barl"><span><b>${usd(r.mcap)}</b> now</span><span>line ${usd(line)}</span></div></div>
      <span class="st ${cls}">${st}</span>
      ${r.status === "out" && r.why ? `<div class="reason">Out: ${esc(r.why)}</div>` : ""}
     </div>`;
-  }).join("");
+  }).join("") + (all.length > 8 ? `<button type="button" class="ghost more" id="more">${showAll ? "Show fewer" : `Show all ${all.length}`}</button>` : "");
+  const m = $("more"); if (m) m.onclick = () => { showAll = !showAll; drawQueue() };
 }
 
 /* ---------- ledger ---------- */
