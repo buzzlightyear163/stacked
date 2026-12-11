@@ -1,17 +1,22 @@
 name: stack
+# GitHub's own schedule fires a */5 cron only every few hours on a quiet repo.
+# So each run keeps the engine going every 5 minutes for 55 minutes, then
+# starts the next run itself. The schedule below only restarts the chain if
+# it ever breaks.
 on:
   schedule:
-    - cron: "*/5 * * * *"
+    - cron: "7,37 * * * *"
   workflow_dispatch:
 concurrency:
   group: data-branch
   cancel-in-progress: false
 permissions:
   contents: write
+  actions: write
 jobs:
   stack:
     runs-on: ubuntu-latest
-    timeout-minutes: 9
+    timeout-minutes: 70
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -20,19 +25,33 @@ jobs:
           cache: npm
           cache-dependency-path: engine/package-lock.json
       - run: npm ci --prefix engine --no-audit --no-fund
-      - name: Load state from the data branch
-        run: |
-          mkdir -p state
-          if git fetch -q origin data; then git archive origin/data | tar -x -C state; else echo "no data branch yet"; fi
-      - name: Run the engine
+      - name: Run the engine every 5 minutes for 55 minutes
         env:
           STACK_KEY: ${{ secrets.STACK_KEY }}
           RPC_URL: ${{ secrets.RPC_URL }}
-        run: node engine/stack.cjs state/stack.json
-      - name: Publish state to the data branch
+          PUSH_URL: https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
         run: |
-          cd state
-          git init -q && git checkout -q -b data
-          git add -A
-          git -c user.name="stacked-engine" -c user.email="engine@users.noreply.github.com" commit -qm "engine run ${{ github.run_id }}"
-          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" data
+          end=$((SECONDS + 55 * 60))
+          n=0
+          while [ $SECONDS -lt $end ]; do
+            start=$SECONDS; n=$((n + 1))
+            rm -rf state && mkdir -p state
+            if git fetch -q origin data 2>/dev/null; then git archive origin/data | tar -x -C state; fi
+            node engine/stack.cjs state/stack.json || echo "run $n failed, state kept"
+            (
+              cd state
+              echo '{"git":{"deploymentEnabled":false}}' > vercel.json
+              git init -q && git checkout -q -b data
+              git add -A
+              git -c user.name="stacked-engine" -c user.email="engine@users.noreply.github.com" commit -qm "engine run ${{ github.run_id }}.$n"
+              git push -qf "$PUSH_URL" data
+            ) || echo "publish $n failed"
+            wait=$((300 - (SECONDS - start)))
+            if [ $((SECONDS + wait)) -ge $end ]; then break; fi
+            if [ $wait -gt 0 ]; then sleep $wait; fi
+          done
+      - name: Start the next run
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run stack.yml --ref main -R ${{ github.repository }}

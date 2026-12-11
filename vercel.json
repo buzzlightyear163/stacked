@@ -3,5 +3,10 @@
   "buildCommand": "",
   "installCommand": "",
   "framework": null,
-  "git": { "deploymentEnabled": { "data": false } }
+  "git": {
+    "deploymentEnabled": {
+      "data": false,
+      "selftest": false
+    }
+  }
 }
