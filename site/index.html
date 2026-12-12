@@ -408,7 +408,7 @@ function drawWhy() {
 
 /* ---------- links ---------- */
 function drawLinks() {
-  const mint = S?.mint || CONFIG.mint, wallet = S?.wallet || CONFIG.wallet;
+  const mint = CONFIG.mint || S?.mint, wallet = CONFIG.wallet || S?.wallet;
   if (mint) {
     document.querySelectorAll("[data-buy]").forEach(a => a.href = `https://pump.fun/coin/${mint}`);
     $("ca").textContent = mint; $("ca-box").hidden = false;
