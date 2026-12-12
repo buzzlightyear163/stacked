@@ -4,7 +4,7 @@
 // Rune, simulated for a wallet that holds WBTC. Writes the result to argv[2].
 
 const fs = require("node:fs");
-const { Connection, PublicKey, VersionedTransaction, TransactionMessage, ComputeBudgetProgram } = require("@solana/web3.js");
+const { Connection, PublicKey, VersionedTransaction, TransactionMessage, ComputeBudgetProgram, SystemProgram } = require("@solana/web3.js");
 const { getAssociatedTokenAddressSync } = require("@solana/spl-token");
 const { OnlinePumpSdk } = require("@pump-fun/pump-sdk");
 const { WBTC, WSOL, JUP, RPC, getJSON, claimIxs, quote, scanRunes, launchlabInfo, tokenBal, Raydium, TxVersion, LAUNCHPAD_PROGRAM, getPdaCreatorVault } = require("./lib.cjs");
@@ -35,15 +35,18 @@ async function simulate(conn, payer, ixs) {
   // 1a. the same claim for a SOL-paired pump.fun coin's creator (a trending coin from Jupiter)
   try {
     const trend = await getJSON(`${JUP}/tokens/v2/toptrending/1h?limit=50`);
-    let done = null;
-    for (const t of trend.filter(t => t.id.endsWith("pump")).slice(0, 12)) {
+    let done = null; const skipped = [];
+    for (const t of trend.filter(t => t.id.endsWith("pump")).slice(0, 30)) {
       const mint = new PublicKey(t.id);
       const bc = await online.fetchBondingCurve(mint).catch(() => null);
       if (!bc) continue;
+      // skip coins whose creator is a fee-sharing account (a program account can't sign or pay fees)
+      const acc = await conn.getAccountInfo(bc.creator);
+      if (!acc || !acc.owner.equals(SystemProgram.programId) || acc.lamports < 1e7) { skipped.push(`${t.symbol}: creator not a plain wallet`); continue; }
       const ixs = await claimIxs(conn, online, bc.creator, mint);
       if (!ixs.isSol) continue;
       const sim = await simulate(conn, bc.creator, ixs);
-      done = { ok: !sim.err, err: sim.err, coin: t.symbol, graduated: bc.complete, ixCount: ixs.length, units: sim.unitsConsumed, logs: (sim.logs || []).filter(l => /Instruction:|failed|error/i.test(l)).slice(0, 14) };
+      done = { ok: !sim.err, err: sim.err, coin: t.symbol, graduated: bc.complete, ixCount: ixs.length, units: sim.unitsConsumed, skipped, logs: (sim.logs || []).filter(l => /Instruction:|failed|error/i.test(l)).slice(0, 14) };
       break;
     }
     out.claimSol = done || { ok: null, skipped: "no SOL-paired pump coin in the trending list" };
