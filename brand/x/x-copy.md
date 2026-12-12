@@ -1,6 +1,6 @@
 # STACKED – X-kit
 
-CA: HxdBJ2P4incDpfpPRz2Vm8aME3ZiJhfUFsDbTPpwJFvW (Raydium LaunchLab, parad mot SOL)
+CA: 82kVSiRYu9Lr8SWfZns5fk5PrANvVXtTpt7Sv2GQpump (pump.fun)
 Valv-plånbok: Hu8HtmpwMNFe3XCru1ghZk6vN41STE1SKypmc4HcieDE
 
 ## Namn, ticker, handle och domän
@@ -52,11 +52,11 @@ The rule: still $25k+ a day after migrating, organic score 40+, and the biggest 
 Stacks every rune that makes it.
 ```
 
-Svar 1 (84):
+Svar 1 (89):
 ```
-CA: HxdBJ2P4incDpfpPRz2Vm8aME3ZiJhfUFsDbTPpwJFvW
+CA: 82kVSiRYu9Lr8SWfZns5fk5PrANvVXtTpt7Sv2GQpump
 
-The only CA. On Raydium LaunchLab.
+The only CA. On pump.fun.
 ```
 
 ## Efter launch
@@ -66,7 +66,7 @@ One coin for the Runes meta, holding only the Runes that made it.
 
 Its fees are swapped into WBTC and stack every Etchy Rune still standing a day after it migrates. Nothing is sold.
 
-CA: HxdBJ2P4incDpfpPRz2Vm8aME3ZiJhfUFsDbTPpwJFvW
+CA: 82kVSiRYu9Lr8SWfZns5fk5PrANvVXtTpt7Sv2GQpump
 [länk]
 ```
 

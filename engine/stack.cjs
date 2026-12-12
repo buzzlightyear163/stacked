@@ -7,7 +7,7 @@ const fs = require("node:fs");
 const { Connection, Keypair, PublicKey } = require("@solana/web3.js");
 const bs58 = require("bs58").default || require("bs58");
 const { OnlinePumpSdk } = require("@pump-fun/pump-sdk");
-const { CONFIG, RULE, RPC, H, log, sleep, scanRunes, verdict, wbtcBalance, claimIxs, sendIxs, quote, buy, runePrices } = require("./lib.cjs");
+const { CONFIG, RULE, RPC, H, log, sleep, scanRunes, verdict, wbtcBalance, claimIxs, sendIxs, quote, buy, runePrices, launchlabClaims, wsolToWbtc, solToWbtc } = require("./lib.cjs");
 
 const STATE_PATH = process.argv[2] || "stack.json";
 const DRY = process.env.DRY_RUN === "1";
@@ -57,15 +57,37 @@ function loadState() {
     const online = new OnlinePumpSdk(conn);
 
     /* claim */
-    if (CONFIG.venue === "pump") {
+    if (CONFIG.venue === "pump" && Date.now() - Date.parse(state.lastClaimAt || 0) >= (CONFIG.claimEveryMin || 15) * 6e4) {
+      // pump.fun: claim every 15 minutes; SOL fees are swapped into WBTC in the same run
       try {
         const before = await wbtcBalance(conn, kp.publicKey);
-        const sig = await sendIxs(conn, kp, await claimIxs(conn, online, kp.publicKey, new PublicKey(CONFIG.mint)));
-        const got = Number(await wbtcBalance(conn, kp.publicKey) - before);
-        if (got > 0) { state.feesInSats += got; state.claims.push({ sats: got, tx: sig, at: new Date().toISOString() }); state.claims = state.claims.slice(-300) }
-        log(`claimed ${got} sats`, sig);
+        const ixs = await claimIxs(conn, online, kp.publicKey, new PublicKey(CONFIG.mint));
+        const sig = await sendIxs(conn, kp, ixs);
+        state.lastClaimAt = new Date().toISOString();
+        state.pair = ixs.isSol ? "SOL" : ixs.isWbtc ? "WBTC" : ixs.quote.toBase58();
+        if (ixs.isSol) {
+          const t = await conn.getTransaction(sig, { maxSupportedTransactionVersion: 0, commitment: "confirmed" });
+          const got = t ? t.meta.postBalances[0] - t.meta.preBalances[0] + t.meta.fee : 0;
+          state.feesInLamports = (state.feesInLamports || 0) + Math.max(0, got);
+          state.solToSwap = (state.solToSwap || 0) + Math.max(0, got);
+          if (got > 0) state.claims.push({ kind: "creator fee", lamports: got, tx: sig, at: state.lastClaimAt });
+          log(`claimed ${got / 1e9} SOL`, sig);
+        } else {
+          const got = Number(await wbtcBalance(conn, kp.publicKey) - before);
+          if (got > 0) { state.feesInSats += got; state.claims.push({ kind: "creator fee", sats: got, tx: sig, at: state.lastClaimAt }) }
+          log(`claimed ${got} sats`, sig);
+        }
       } catch (e) { run.notes.push("claim: " + e.message.slice(0, 160)); log("claim failed", e.message) }
-    } else {
+      if ((state.solToSwap || 0) >= (CONFIG.minSwapLamports || 10000000)) {
+        try {
+          const w = await solToWbtc(conn, kp, state.solToSwap);
+          state.feesInSats += w.sats; state.solToSwap = 0;
+          state.claims.push({ kind: "to WBTC", lamports: w.lamports, sats: w.sats, tx: w.tx, at: new Date().toISOString() });
+          log(`swapped ${w.lamports / 1e9} SOL into ${w.sats} sats`, w.tx);
+        } catch (e) { run.notes.push("to WBTC: " + e.message.slice(0, 160)); log("swap to WBTC failed", e.message) }
+      }
+      state.claims = state.claims.slice(-300);
+    } else if (CONFIG.venue === "launchlab") {
       // Raydium LaunchLab: fees are owed in SOL; claim them, then swap all of it into WBTC
       try {
         const c = await launchlabClaims(conn, kp, new PublicKey(CONFIG.mint));

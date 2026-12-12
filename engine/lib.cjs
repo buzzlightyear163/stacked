@@ -8,7 +8,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { VersionedTransaction, TransactionMessage, ComputeBudgetProgram } = require("@solana/web3.js");
 const { TOKEN_PROGRAM_ID, getAssociatedTokenAddressSync } = require("@solana/spl-token");
-const { PUMP_SDK, canonicalPumpPoolPdaWithQuote } = require("@pump-fun/pump-sdk");
+const { PUMP_SDK, canonicalPumpPoolPda, canonicalPumpPoolPdaWithQuote, normalizeQuoteMint, isSolLikeQuoteMint } = require("@pump-fun/pump-sdk");
 const { PUMP_AMM_SDK } = require("@pump-fun/pump-swap-sdk");
 const { PublicKey } = require("@solana/web3.js");
 const RAY = require("@raydium-io/raydium-sdk-v2");
@@ -107,20 +107,24 @@ async function wbtcBalance(conn, owner) {
   try { const b = await conn.getTokenAccountBalance(ata, "confirmed"); return BigInt(b.value.amount) } catch (e) { return 0n }
 }
 
+// pump.fun: the claim for whatever $STACKED is paired with, read from its curve.
+// SOL pair: fees are paid out as SOL (swapped into WBTC right after). WBTC pair: paid as WBTC.
 async function claimIxs(conn, online, wallet, mint) {
   const ixs = [];
   const bc = await online.fetchBondingCurve(mint);
-  if (!bc.quoteMint.equals(WBTC)) throw new Error("mint is not paired with WBTC");
-  ixs.push(await PUMP_SDK.sweepCreatorFeeInstruction({ payer: wallet, mint, creator: bc.creator, quoteMint: WBTC, quoteTokenProgram: TOKEN_PROGRAM_ID }));
+  const quote = normalizeQuoteMint(bc.quoteMint);
+  const isSol = isSolLikeQuoteMint(quote);
+  ixs.push(await PUMP_SDK.sweepCreatorFeeInstruction({ payer: wallet, mint, creator: bc.creator, quoteMint: bc.quoteMint, quoteTokenProgram: TOKEN_PROGRAM_ID }));
   if (bc.complete) {
-    const poolKey = canonicalPumpPoolPdaWithQuote(mint, WBTC);
+    const poolKey = isSol ? canonicalPumpPoolPda(mint) : canonicalPumpPoolPdaWithQuote(mint, quote);
     const info = await conn.getAccountInfo(poolKey);
     if (info) {
       const pool = PUMP_AMM_SDK.decodePool(info);
-      ixs.push(await PUMP_SDK.sweepPoolCreatorFeeInstruction({ payer: wallet, mint, coinCreator: pool.coinCreator, quoteMint: WBTC, quoteTokenProgram: TOKEN_PROGRAM_ID }));
+      ixs.push(await PUMP_SDK.sweepPoolCreatorFeeInstruction({ payer: wallet, mint, coinCreator: pool.coinCreator, quoteMint: quote, quoteTokenProgram: TOKEN_PROGRAM_ID }));
     }
   }
-  ixs.push(...await online.collectCoinCreatorFeeV2Instructions(wallet, WBTC, TOKEN_PROGRAM_ID, wallet));
+  ixs.push(...(isSol ? await online.collectCoinCreatorFeeInstructions(wallet, wallet) : await online.collectCoinCreatorFeeV2Instructions(wallet, quote, TOKEN_PROGRAM_ID, wallet)));
+  ixs.quote = quote; ixs.isSol = isSol; ixs.isWbtc = quote.equals(WBTC);
   return ixs;
 }
 
@@ -211,6 +215,12 @@ async function wsolToWbtc(conn, kp) {
   return { lamports: Number(bal), sats: +q.outAmount, tx: sig };
 }
 
+async function solToWbtc(conn, kp, lamports) {
+  const q = await getJSON(`${JUP}/swap/v1/quote?inputMint=${WSOL.toBase58()}&outputMint=${WBTC.toBase58()}&amount=${lamports}&slippageBps=100`);
+  const sig = await buy(conn, kp, q, true);
+  return { lamports, sats: +q.outAmount, tx: sig };
+}
+
 /* ---------- 4. buy a slab of the Rune with WBTC ---------- */
 // Etchy Runes trade against WBTC on PumpSwap, Meteora or Raydium. Jupiter finds
 // the pool; at most two hops, so the WBTC really lands in the Rune's market.
@@ -220,8 +230,8 @@ async function quote(rune, sats) {
   return q;
 }
 
-async function buy(conn, kp, q) {
-  const s = await getJSON(`${JUP}/swap/v1/swap`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ quoteResponse: q, userPublicKey: kp.publicKey.toBase58(), wrapAndUnwrapSol: false, dynamicComputeUnitLimit: true, prioritizationFeeLamports: { priorityLevelWithMaxLamports: { maxLamports: 300000, priorityLevel: "high" } } }) });
+async function buy(conn, kp, q, wrap = false) {
+  const s = await getJSON(`${JUP}/swap/v1/swap`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ quoteResponse: q, userPublicKey: kp.publicKey.toBase58(), wrapAndUnwrapSol: wrap, dynamicComputeUnitLimit: true, prioritizationFeeLamports: { priorityLevelWithMaxLamports: { maxLamports: 300000, priorityLevel: "high" } } }) });
   const tx = VersionedTransaction.deserialize(Buffer.from(s.swapTransaction, "base64"));
   tx.sign([kp]);
   const sig = await conn.sendRawTransaction(tx.serialize(), { skipPreflight: false, maxRetries: 3 });
@@ -240,4 +250,4 @@ async function runePrices() {
   return { by, btcUsd: j.btcUsd || null };
 }
 
-module.exports = { CONFIG, RULE, WBTC, WSOL, JUP, ETCHY, RPC, H, log, sleep, getJSON, scanRunes, verdict, wbtcBalance, claimIxs, sendIxs, quote, buy, runePrices, launchlabInfo, launchlabClaims, wsolToWbtc, tokenBal, Raydium, TxVersion, LAUNCHPAD_PROGRAM, getPdaCreatorVault };
+module.exports = { CONFIG, RULE, WBTC, WSOL, JUP, ETCHY, RPC, H, log, sleep, getJSON, scanRunes, verdict, wbtcBalance, claimIxs, sendIxs, quote, buy, runePrices, launchlabInfo, launchlabClaims, wsolToWbtc, solToWbtc, tokenBal, Raydium, TxVersion, LAUNCHPAD_PROGRAM, getPdaCreatorVault };

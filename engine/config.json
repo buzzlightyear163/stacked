@@ -1,6 +1,6 @@
 {
-  "venue": "launchlab",
-  "mint": "HxdBJ2P4incDpfpPRz2Vm8aME3ZiJhfUFsDbTPpwJFvW",
+  "venue": "pump",
+  "mint": "82kVSiRYu9Lr8SWfZns5fk5PrANvVXtTpt7Sv2GQpump",
   "wallet": "Hu8HtmpwMNFe3XCru1ghZk6vN41STE1SKypmc4HcieDE",
   "rule": {
     "checkAfterH": 24,
@@ -19,5 +19,6 @@
   "maxImpact": 0.03,
   "slippageBps": 500,
   "minClaimLamports": 5000000,
-  "minSwapLamports": 10000000
+  "minSwapLamports": 10000000,
+  "claimEveryMin": 15
 }

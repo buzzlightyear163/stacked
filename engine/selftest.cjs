@@ -32,6 +32,23 @@ async function simulate(conn, payer, ixs) {
     out.claim = { ok: !sim.err, err: sim.err, ixCount: ixs.length, units: sim.unitsConsumed, logs: (sim.logs || []).filter(l => /Instruction:|failed|error/i.test(l)).slice(0, 20) };
   } catch (e) { out.claim = { ok: false, error: e.message } }
 
+  // 1a. the same claim for a SOL-paired pump.fun coin's creator (a trending coin from Jupiter)
+  try {
+    const trend = await getJSON(`${JUP}/tokens/v2/toptrending/1h?limit=50`);
+    let done = null;
+    for (const t of trend.filter(t => t.id.endsWith("pump")).slice(0, 12)) {
+      const mint = new PublicKey(t.id);
+      const bc = await online.fetchBondingCurve(mint).catch(() => null);
+      if (!bc) continue;
+      const ixs = await claimIxs(conn, online, bc.creator, mint);
+      if (!ixs.isSol) continue;
+      const sim = await simulate(conn, bc.creator, ixs);
+      done = { ok: !sim.err, err: sim.err, coin: t.symbol, graduated: bc.complete, ixCount: ixs.length, units: sim.unitsConsumed, logs: (sim.logs || []).filter(l => /Instruction:|failed|error/i.test(l)).slice(0, 14) };
+      break;
+    }
+    out.claimSol = done || { ok: null, skipped: "no SOL-paired pump coin in the trending list" };
+  } catch (e) { out.claimSol = { ok: false, error: e.message } }
+
   // 1b. Raydium LaunchLab: decode real coins on Raydium's own platform, and claim the
   // creator fee, exactly as the engine builds it, for a creator who is owed some
   try {
