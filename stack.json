@@ -1,0 +1,413 @@
+{
+ "version": 1,
+ "feesInSats": 0,
+ "claims": [],
+ "stack": [],
+ "verdicts": {
+  "25r83ZZwGMvAqGWyvv7TnjrtgFUmLx4zZHgBNjBTETCH": {
+   "t": "404",
+   "at": "2026-12-17T17:39:55.612Z",
+   "gradAt": "2026-12-16T17:36:08Z",
+   "mcap": 1116,
+   "org": 0,
+   "ok": false,
+   "why": "$1k, under $25k, organic 0, under 40, liquidity $1k, a bigger 404 exists"
+  },
+  "5Xym2TPX4VoLJmcaY9mjumf8qpYhdh2HwF5V9AMjzNN8": {
+   "t": "REPO",
+   "at": "2026-12-17T19:25:51.919Z",
+   "gradAt": "2026-12-16T19:24:15Z",
+   "mcap": 2702,
+   "org": 40.3,
+   "ok": false,
+   "why": "$3k, under $25k, liquidity $0k"
+  },
+  "Ayyg9T4X6HvUg7zpSmMxYKaJezXar1nrypQ6r9XEETCH": {
+   "t": "BITBUX",
+   "at": "2026-12-17T23:51:36.551Z",
+   "gradAt": "2026-12-16T22:44:53Z",
+   "mcap": 3030,
+   "org": 24.3,
+   "ok": false,
+   "why": "$3k, under $25k, organic 24, under 40"
+  },
+  "38g8dcuzVFdoKNm61HVjnJp1KTb1mwewQ7sDrsfUETCH": {
+   "t": "ORDOK",
+   "at": "2026-12-18T04:43:30.273Z",
+   "gradAt": "2026-12-17T04:40:21Z",
+   "mcap": 21299,
+   "org": 63.3,
+   "ok": false,
+   "why": "$21k, under $25k"
+  },
+  "A8A7bmjVeWDQtMthaSaNPmwqcC2rFvDnJt7RxrkJETCH": {
+   "t": "E404",
+   "at": "2026-12-18T14:39:32.493Z",
+   "gradAt": "2026-12-17T14:35:47Z",
+   "mcap": 1072,
+   "org": 0,
+   "ok": false,
+   "why": "$1k, under $25k, organic 0, under 40, liquidity $1k, a bigger E404 exists"
+  },
+  "5h61bz1Yj4qGGkmESpZQF9Bkob6mJjrpHFYpy6tHETCH": {
+   "t": "SATOSHI",
+   "at": "2026-12-18T17:15:27.276Z",
+   "gradAt": "2026-12-17T17:12:05Z",
+   "mcap": 6501,
+   "org": 47.7,
+   "ok": false,
+   "why": "$7k, under $25k, liquidity $2k, a bigger SATOSHI exists"
+  },
+  "CsajLrSwDNFc6Bnhuwry7KQfeRxPra4hyEYpJfCDETCH": {
+   "t": "DOG",
+   "at": "2026-12-18T18:41:02.054Z",
+   "gradAt": "2026-12-17T18:37:09Z",
+   "mcap": 3964,
+   "org": 44.9,
+   "ok": false,
+   "why": "$4k, under $25k, liquidity $1k"
+  },
+  "3JWnWzYgBUWpRUTnysACYE89dyqoD4rMNsAm7QESETCH": {
+   "t": "E404",
+   "at": "2026-12-18T18:41:02.054Z",
+   "gradAt": "2026-12-17T18:12:13Z",
+   "mcap": 1317,
+   "org": 44.7,
+   "ok": false,
+   "why": "$1k, under $25k, liquidity $1k"
+  },
+  "G5QafdrMQhY92kPzfLYMcNjCPEvN86b4PmPe5C1UETCH": {
+   "t": "SAYLORMOON",
+   "at": "2026-12-18T23:54:04.789Z",
+   "gradAt": "2026-12-17T23:52:09Z",
+   "mcap": 1171,
+   "org": 0,
+   "ok": false,
+   "why": "$1k, under $25k, organic 0, under 40, liquidity $1k, a bigger SAYLORMOON exists"
+  },
+  "HkybU71JS65BjYd9iMXykkjzhi2xo5uAQD9pAM1EETCH": {
+   "t": "SAYLORMOON",
+   "at": "2026-12-19T01:19:34.942Z",
+   "gradAt": "2026-12-18T01:15:43Z",
+   "mcap": 88891,
+   "org": 54.3,
+   "ok": true,
+   "why": ""
+  },
+  "2RyufpHpe6XYU93a2eqzwkoCsc8RshSWtKoFRXD6ETCH": {
+   "t": "PEERSWAP",
+   "at": "2026-12-19T10:44:46.581Z",
+   "gradAt": "2026-12-18T10:18:31Z",
+   "mcap": 9986,
+   "org": 63.1,
+   "ok": false,
+   "why": "$10k, under $25k, liquidity $3k"
+  },
+  "38mmcwTekBvqTQFydoYprfsVeq7aAaNd2LXHjQDNETCH": {
+   "t": "GLYF",
+   "at": "2026-12-19T16:22:24.424Z",
+   "gradAt": "2026-12-18T16:20:13Z",
+   "mcap": 15557,
+   "org": 43,
+   "ok": false,
+   "why": "$16k, under $25k"
+  },
+  "ARN36appEFL3o7x93bhsEL24Wdtkb6jCM7RUyBbuETCH": {
+   "t": "SATOSHI",
+   "at": "2026-12-19T18:08:19.724Z",
+   "gradAt": "2026-12-18T18:04:45Z",
+   "mcap": 6938,
+   "org": 46.9,
+   "ok": false,
+   "why": "$7k, under $25k, liquidity $3k, a bigger SATOSHI exists"
+  },
+  "2bVtSAnpzitKF6wdXMtcn6Sowuzf7frxHH7xeSRoETCH": {
+   "t": "LGZ",
+   "at": "2026-12-20T23:08:16.545Z",
+   "gradAt": "2026-12-19T23:08:13Z",
+   "mcap": 2449,
+   "org": 0,
+   "ok": false,
+   "why": "$2k, under $25k, organic 0, under 40, liquidity $0k"
+  },
+  "6feQWtVcnx96As3P5Ry2vv5r7TFVbN7vuBbBfHHWETCH": {
+   "t": "LOLCOIN",
+   "at": "2026-12-21T01:45:12.107Z",
+   "gradAt": "2026-12-20T01:43:10Z",
+   "mcap": 8977,
+   "org": 67.6,
+   "ok": false,
+   "why": "$9k, under $25k, liquidity $4k"
+  },
+  "5uQhZS4itpbgSQsTZCnhYhYPA7mkp7GDMaM1EKkBETCH": {
+   "t": "CLAWTUM",
+   "at": "2026-12-21T02:40:43.506Z",
+   "gradAt": "2026-12-20T02:40:44Z",
+   "mcap": 3611,
+   "org": 41.5,
+   "ok": false,
+   "why": "$4k, under $25k, liquidity $1k"
+  },
+  "AV1iyRp5PKdoA46LFudTAxM58hox4jMHR3s1m3nvETCH": {
+   "t": "TPB",
+   "at": "2026-12-21T04:36:37.143Z",
+   "gradAt": "2026-12-20T04:32:14Z",
+   "mcap": 5373,
+   "org": 55.6,
+   "ok": false,
+   "why": "$5k, under $25k, liquidity $1k"
+  },
+  "7JuGdjFxwfdUXD38F4DR21jT3HxNA2JpVT73LePrETCH": {
+   "t": "POOP",
+   "at": "2026-12-21T06:51:22.429Z",
+   "gradAt": "2026-12-20T06:46:27Z",
+   "mcap": 4635,
+   "org": 57.6,
+   "ok": false,
+   "why": "$5k, under $25k, liquidity $2k"
+  },
+  "Ap4SBybBkkGmFsSJef2CLyq9CGbCQHiHRQTXXoT4ETCH": {
+   "t": "LOLCAT",
+   "at": "2026-12-21T15:19:06.974Z",
+   "gradAt": "2026-12-20T15:16:54Z",
+   "mcap": 5658,
+   "org": 51.8,
+   "ok": false,
+   "why": "$6k, under $25k, liquidity $1k"
+  },
+  "Bc7KjEZYsECE3hRap6srVfdHEDneQtQn1bxQewEUETCH": {
+   "t": "RUNES",
+   "at": "2026-12-21T17:25:02.583Z",
+   "gradAt": "2026-12-20T17:22:34Z",
+   "mcap": 38055,
+   "org": 72.9,
+   "ok": true,
+   "why": ""
+  },
+  "2puzdNa4yqXF8EGPzDyERQ24qbDhoyMCTu61u3dGETCH": {
+   "t": "NEKO",
+   "at": "2026-12-21T18:45:34.346Z",
+   "gradAt": "2026-12-20T18:43:08Z",
+   "mcap": 6027,
+   "org": 54.7,
+   "ok": false,
+   "why": "$6k, under $25k, liquidity $2k"
+  },
+  "Cp2WYkBsmYiDYLXGkN48yy1svcnJyoFx1JRAbqWeETCH": {
+   "t": "MEMECOIN",
+   "at": "2026-12-21T19:41:07.917Z",
+   "gradAt": "2026-12-20T19:37:59Z",
+   "mcap": 3981,
+   "org": 46.2,
+   "ok": false,
+   "why": "$4k, under $25k, liquidity $1k"
+  },
+  "ECePE3wp2fovRonCBc98SKNeNFzjXeAZiECJfcMUETCH": {
+   "t": "ESTR",
+   "at": "2026-12-21T20:06:35.489Z",
+   "gradAt": "2026-12-20T20:04:17Z",
+   "mcap": 1374,
+   "org": 46.5,
+   "ok": false,
+   "why": "$1k, under $25k, liquidity $1k"
+  },
+  "8rqMjfUcS4Vt2BNbkRAaHmRisqkmAceKL2g4H5uXETCH": {
+   "t": "SATOSHI",
+   "at": "2026-12-21T20:31:34.937Z",
+   "gradAt": "2026-12-20T20:31:32Z",
+   "mcap": 15525,
+   "org": 54.3,
+   "ok": false,
+   "why": "$16k, under $25k, liquidity $4k, a bigger SATOSHI exists"
+  },
+  "3Hiu7EYU9wHhiH9L2FZW2qTE1KQC4RYZAqYqo3YGETCH": {
+   "t": "BITCOIN",
+   "at": "2026-12-21T21:17:03.193Z",
+   "gradAt": "2026-12-20T21:14:55Z",
+   "mcap": 5088,
+   "org": 40,
+   "ok": false,
+   "why": "$5k, under $25k, liquidity $1k"
+  },
+  "E3csAu7GbRJzCpXe2SHCBxfaNvTkTJ134y7kJSxKETCH": {
+   "t": "SATOSHI",
+   "at": "2026-12-22T02:39:29.334Z",
+   "gradAt": "2026-12-21T02:04:21Z",
+   "mcap": 16449,
+   "org": 36,
+   "ok": false,
+   "why": "$16k, under $25k, organic 36, under 40, liquidity $4k"
+  },
+  "6pcc4XyFodB9LkwLic8GaR1Q4B9JiLDXpXJSojW4ETCH": {
+   "t": "JERA",
+   "at": "2026-12-22T02:39:29.334Z",
+   "gradAt": "2026-12-21T00:58:05Z",
+   "mcap": 1110,
+   "org": 0,
+   "ok": false,
+   "why": "$1k, under $25k, organic 0, under 40, liquidity $1k"
+  },
+  "66FbTR47DkibuZWeNmhJ5VRvwAv3asTGihjEx1JFETCH": {
+   "t": "POPCAT",
+   "at": "2026-12-22T10:59:13.769Z",
+   "gradAt": "2026-12-21T10:57:22Z",
+   "mcap": 31549,
+   "org": 63.2,
+   "ok": true,
+   "why": ""
+  },
+  "79FwevsN9eMt7mPAGrcuUD6hA1ofR4q3MZqnf7cEETCH": {
+   "t": "FORUM",
+   "at": "2026-12-22T17:53:22.145Z",
+   "gradAt": "2026-12-21T17:48:31Z",
+   "mcap": 1459,
+   "org": 0,
+   "ok": false,
+   "why": "$1k, under $25k, organic 0, under 40, liquidity $1k"
+  },
+  "EFdLfMdPF5kLhzTtn8kdcK5CHpwQidk6NXcK3fnWETCH": {
+   "t": "BTCC",
+   "at": "2026-12-22T21:15:01.509Z",
+   "gradAt": "2026-12-21T21:13:50Z",
+   "mcap": 17275,
+   "org": 63,
+   "ok": false,
+   "why": "$17k, under $25k"
+  },
+  "Gpgv51UfipeHC2oeU8DKbiDbkXGi1PvdH1jsqygCETCH": {
+   "t": "BITTY",
+   "at": "2026-12-22T22:16:04.800Z",
+   "gradAt": "2026-12-21T22:11:55Z",
+   "mcap": 4669,
+   "org": 52,
+   "ok": false,
+   "why": "$5k, under $25k, liquidity $1k, a bigger BITTY exists"
+  },
+  "HPhBF5U3jn5DEeH7KG5dN7DprecGBjfrvSV5VrcPETCH": {
+   "t": "NETCOIN",
+   "at": "2026-12-22T22:31:04.050Z",
+   "gradAt": "2026-12-21T10:39:47Z",
+   "mcap": 4009,
+   "org": 0,
+   "ok": false,
+   "why": "$4k, under $25k, organic 0, under 40, liquidity $1k"
+  },
+  "GuXZxB1jZmvPfa7gk6LPBuPQcyViW4yz8gZ2CFuTETCH": {
+   "t": "BITCOIN",
+   "at": "2026-12-23T02:02:59.098Z",
+   "gradAt": "2026-12-22T01:58:33Z",
+   "mcap": 2764,
+   "org": 0,
+   "ok": false,
+   "why": "$3k, under $25k, organic 0, under 40, liquidity $0k, a bigger BITCOIN exists"
+  },
+  "21u2WFpazubEe1oVbnc2y6dFeBDzJJd2UWm5tnZWETCH": {
+   "t": "HASH",
+   "at": "2026-12-23T03:59:03.035Z",
+   "gradAt": "2026-12-22T03:54:57Z",
+   "mcap": 1347,
+   "org": 0,
+   "ok": false,
+   "why": "$1k, under $25k, organic 0, under 40, liquidity $1k"
+  },
+  "5pxt6pEDNPuDEYVUzQfV3NkZ4rKaDfJ9Mm38VXsDETCH": {
+   "t": "BACK",
+   "at": "2026-12-23T16:36:03.211Z",
+   "gradAt": "2026-12-22T16:36:14Z",
+   "mcap": 41557,
+   "org": 0,
+   "ok": false,
+   "why": "organic 0, under 40"
+  },
+  "6mfUBPukxABGkmxDazXKKpZR9226fw4etVLvyd91ETCH": {
+   "t": "SPC",
+   "at": "2026-12-24T18:55:19.443Z",
+   "gradAt": "2026-12-23T18:50:43Z",
+   "mcap": 63656,
+   "org": 62.3,
+   "ok": true,
+   "why": ""
+  },
+  "5NBEmQcvx4cy7AZAFAEXLHT2oWzZtZPR2yA3tGUKETCH": {
+   "t": "ROOT",
+   "at": "2026-12-24T18:55:19.443Z",
+   "gradAt": "2026-12-23T18:54:53Z",
+   "mcap": 1363,
+   "org": 0,
+   "ok": false,
+   "why": "$1k, under $25k, organic 0, under 40, liquidity $1k"
+  },
+  "2oDo36eCTkvgseumFvaxhJJyLzMxbw49bhhNTxNsETCH": {
+   "t": "ELLIGATOR",
+   "at": "2026-12-25T01:45:36.966Z",
+   "gradAt": "2026-12-24T01:05:32Z",
+   "mcap": 22349,
+   "org": 48.5,
+   "ok": false,
+   "why": "$22k, under $25k"
+  },
+  "3kjWhPXo57hWx1wA3QfhyZEWpEPuNdU9X4APAsEvETCH": {
+   "t": "LCATS",
+   "at": "2026-12-25T01:45:36.966Z",
+   "gradAt": "2026-12-24T00:51:53Z",
+   "mcap": 5391,
+   "org": 44.9,
+   "ok": false,
+   "why": "$5k, under $25k, liquidity $1k"
+  },
+  "EDtW3GMPsxCFy5XDXACRhdsrH357y4QrpecxWtYtETCH": {
+   "t": "DAVINCI",
+   "at": "2026-12-25T11:55:33.222Z",
+   "gradAt": "2026-12-24T11:54:00Z",
+   "mcap": 10336,
+   "org": 48.7,
+   "ok": false,
+   "why": "$10k, under $25k, liquidity $4k"
+  }
+ },
+ "slab": null,
+ "queue": [
+  {
+   "t": "SPC",
+   "mint": "6mfUBPukxABGkmxDazXKKpZR9226fw4etVLvyd91ETCH",
+   "venue": "PUMP",
+   "gradAt": "2026-12-23T18:50:43Z",
+   "checkAt": "2026-12-24T18:50:43.000Z",
+   "mcap": 72828,
+   "org": 45.7,
+   "liq": 10935,
+   "img": "https://api.etchy.fun/api/launch/d68c673b-aba9-4233-b218-7d0171fe72c2/image?view=square",
+   "status": "in line",
+   "why": "",
+   "checkedAt": "2026-12-24T18:55:19.443Z"
+  }
+ ],
+ "btcUsd": 49346.176179887385,
+ "totals": {
+  "runes": 0,
+  "costSats": 0,
+  "valueSats": 0
+ },
+ "rule": {
+  "checkAfterH": 24,
+  "buyWindowH": 72,
+  "minMcapUsd": 25000,
+  "minOrg": 40,
+  "minLiqUsd": 4000
+ },
+ "slabCap": 150000,
+ "mint": "82kVSiRYu9Lr8SWfZns5fk5PrANvVXtTpt7Sv2GQpump",
+ "wallet": "Hu8HtmpwMNFe3XCru1ghZk6vN41STE1SKypmc4HcieDE",
+ "updated": "2026-12-26T15:45:50.483Z",
+ "lastRun": {
+  "at": "2026-12-26T15:45:46.898Z",
+  "notes": [
+   "scan only: wallet key or mint not set yet"
+  ],
+  "sources": {
+   "etchy": 682,
+   "migrated": 79,
+   "jupiter": 79
+  }
+ }
+}
