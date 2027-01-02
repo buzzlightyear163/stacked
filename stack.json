@@ -1,0 +1,164 @@
+{
+ "version": 1,
+ "feesInSats": 0,
+ "claims": [],
+ "stack": [],
+ "verdicts": {
+  "6mfUBPukxABGkmxDazXKKpZR9226fw4etVLvyd91ETCH": {
+   "t": "SPC",
+   "at": "2026-12-24T18:55:19.443Z",
+   "gradAt": "2026-12-23T18:50:43Z",
+   "mcap": 63656,
+   "org": 62.3,
+   "ok": true,
+   "why": ""
+  },
+  "5NBEmQcvx4cy7AZAFAEXLHT2oWzZtZPR2yA3tGUKETCH": {
+   "t": "ROOT",
+   "at": "2026-12-24T18:55:19.443Z",
+   "gradAt": "2026-12-23T18:54:53Z",
+   "mcap": 1363,
+   "org": 0,
+   "ok": false,
+   "why": "$1k, under $25k, organic 0, under 40, liquidity $1k"
+  },
+  "2oDo36eCTkvgseumFvaxhJJyLzMxbw49bhhNTxNsETCH": {
+   "t": "ELLIGATOR",
+   "at": "2026-12-25T01:45:36.966Z",
+   "gradAt": "2026-12-24T01:05:32Z",
+   "mcap": 22349,
+   "org": 48.5,
+   "ok": false,
+   "why": "$22k, under $25k"
+  },
+  "3kjWhPXo57hWx1wA3QfhyZEWpEPuNdU9X4APAsEvETCH": {
+   "t": "LCATS",
+   "at": "2026-12-25T01:45:36.966Z",
+   "gradAt": "2026-12-24T00:51:53Z",
+   "mcap": 5391,
+   "org": 44.9,
+   "ok": false,
+   "why": "$5k, under $25k, liquidity $1k"
+  },
+  "EDtW3GMPsxCFy5XDXACRhdsrH357y4QrpecxWtYtETCH": {
+   "t": "DAVINCI",
+   "at": "2026-12-25T11:55:33.222Z",
+   "gradAt": "2026-12-24T11:54:00Z",
+   "mcap": 10336,
+   "org": 48.7,
+   "ok": false,
+   "why": "$10k, under $25k, liquidity $4k"
+  },
+  "6tQQDDusqCNcivQnPKHKifG9wVi2hXb4T1c4LMB2ogg4": {
+   "t": "GOLD",
+   "at": "2026-12-27T18:20:14.126Z",
+   "gradAt": "2026-12-26T18:16:55Z",
+   "mcap": 26444,
+   "org": 0,
+   "ok": false,
+   "why": "organic 0, under 40"
+  },
+  "6SdCKc4HBDvHmnvy6ECtC1LwEeggeQHLqvLNkA96ETCH": {
+   "t": "CLARK",
+   "at": "2026-12-28T21:45:11.116Z",
+   "gradAt": "2026-12-27T21:41:53Z",
+   "mcap": 5029,
+   "org": 47.6,
+   "ok": false,
+   "why": "$5k, under $25k, liquidity $1k"
+  },
+  "7PqSjVKyQDyR2H8JzLeMWj8uoGe3h7Zs4RBsM4zETCH": {
+   "t": "ECASH2",
+   "at": "2026-12-29T03:08:05.849Z",
+   "gradAt": "2026-12-28T03:05:36Z",
+   "mcap": 4766,
+   "org": 52.8,
+   "ok": false,
+   "why": "$5k, under $25k, liquidity $1k"
+  },
+  "2BK97foTcR57c1io3QKMvydzFYFoKyNgQmWxVEXgETCH": {
+   "t": "SB",
+   "at": "2026-12-29T21:14:01.817Z",
+   "gradAt": "2026-12-28T21:10:39Z",
+   "mcap": 168708,
+   "org": 51.4,
+   "ok": true,
+   "why": ""
+  },
+  "3mFxBoKzqzHVRhxC4DzzwiCSzmAUs8FxjGiNjmGQETCH": {
+   "t": "BITCOINER",
+   "at": "2026-12-30T20:11:00.293Z",
+   "gradAt": "2026-12-29T20:09:32Z",
+   "mcap": 3094,
+   "org": 0,
+   "ok": false,
+   "why": "$3k, under $25k, organic 0, under 40, liquidity $1k, a bigger BITCOINER exists"
+  },
+  "5J1jLq1q2Xuwh1RE5f7agB2fC4ad3WYkorrAvtDHETCH": {
+   "t": "PS3",
+   "at": "2026-12-31T02:59:50.676Z",
+   "gradAt": "2026-12-30T03:00:01Z",
+   "mcap": 8739,
+   "org": 68.1,
+   "ok": false,
+   "why": "$9k, under $25k, liquidity $3k"
+  },
+  "6LqS7kwfF8DibaDrbC9bBdxoNLWZShrSKrYgP8uAETCH": {
+   "t": "PS3S",
+   "at": "2026-12-31T02:59:50.676Z",
+   "gradAt": "2026-12-30T02:59:47Z",
+   "mcap": 3032,
+   "org": 0,
+   "ok": false,
+   "why": "$3k, under $25k, organic 0, under 40, liquidity $1k"
+  },
+  "6WsmrEC6xSK9uCcknBLGDnQamwq5NpUELkQ1ZSCrETCH": {
+   "t": "PS3",
+   "at": "2026-12-31T03:04:50.384Z",
+   "gradAt": "2026-12-30T03:00:58Z",
+   "mcap": 2753,
+   "org": 0,
+   "ok": false,
+   "why": "$3k, under $25k, organic 0, under 40, liquidity $1k, a bigger PS3 exists"
+  },
+  "5MxcD26GVgNUe8oifwp7hJhe6kWpuyJU1cTXCRqAETCH": {
+   "t": "CHOP",
+   "at": "2026-12-31T20:13:24.902Z",
+   "gradAt": "2026-12-30T19:44:12Z",
+   "mcap": 1424,
+   "org": 0,
+   "ok": false,
+   "why": "$1k, under $25k, organic 0, under 40, liquidity $1k"
+  }
+ },
+ "slab": null,
+ "queue": [],
+ "btcUsd": 47469.464088619905,
+ "totals": {
+  "runes": 0,
+  "costSats": 0,
+  "valueSats": 0
+ },
+ "rule": {
+  "checkAfterH": 24,
+  "buyWindowH": 72,
+  "minMcapUsd": 25000,
+  "minOrg": 40,
+  "minLiqUsd": 4000
+ },
+ "slabCap": 150000,
+ "mint": "82kVSiRYu9Lr8SWfZns5fk5PrANvVXtTpt7Sv2GQpump",
+ "wallet": "Hu8HtmpwMNFe3XCru1ghZk6vN41STE1SKypmc4HcieDE",
+ "updated": "2027-01-02T18:50:09.725Z",
+ "lastRun": {
+  "at": "2027-01-02T18:50:05.081Z",
+  "notes": [
+   "scan only: wallet key or mint not set yet"
+  ],
+  "sources": {
+   "etchy": 685,
+   "migrated": 58,
+   "jupiter": 58
+  }
+ }
+}

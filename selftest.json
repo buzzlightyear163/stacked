@@ -1,0 +1,25 @@
+{
+ "at": "2026-12-11T15:23:11.497Z",
+ "rpc": "https://solana-rpc.publicnode.com",
+ "claim": {
+  "ok": true,
+  "err": null,
+  "ixCount": 4,
+  "units": 93408,
+  "logs": [
+   "Program log: Instruction: SweepCreatorFee",
+   "Program log: Instruction: SweepCreatorFee",
+   "Program log: Instruction: CollectCoinCreatorFee",
+   "Program log: Instruction: CollectCreatorFeeV2"
+  ]
+ },
+ "buy": {
+  "ok": null,
+  "skipped": "no wallet holding WBTC to simulate with; route checked by quote only",
+  "rune": "MOONCAT",
+  "route": [
+   "Pump.fun Amm 1EZ9JtLTgvYYSqkYsmT2ai5EWrd4Ua7Ea7ADy2nN3PH"
+  ],
+  "impact": "0"
+ }
+}
